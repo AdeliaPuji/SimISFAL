@@ -1,0 +1,14 @@
+config_rahasia.php
+api/laboran_pass.txt
+logs/*
+!logs/.htaccess
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+!uploads/.gitkeep
+foto_akses/*
+!foto_akses/.gitkeep
+foto_mahasiswa/*
+!foto_mahasiswa/.gitkeep
+tools/_yatim/
+.vscode/

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimISFAL - Inventaris</title>
+  <link rel="stylesheet" href="../css/style.css?v=20261225b">
+  <link rel="stylesheet" href="../css/mahasiswa-inventaris.css?v=20261224d">
+</head>
+<body>
+
+  <header class="site-header">
+    <img src="../assets/logo-polibatam.png" alt="Polibatam" class="logo-img">
+    <div class="site-titles">
+      <h1>SimISFAL</h1>
+      <p class="st-sub1">Sistem Manajement Industrial Smart Factory & Automation Laboratory</p>
+      <p class="st-sub2">Politeknik Negeri Batam - Teknik Mekatronika</p>
+    </div>
+    <img src="../assets/logo-mekatronika.png" alt="Mekatronika" class="logo-img">
+  </header>
+
+  <!-- LANGKAH 1: DATA MAHASISWA -->
+  <div id="halamanData">
+    <div class="hero-wrap">
+    <p class="section-label">Mahasiswa - Data Diri</p>
+    <p class="section-sub">Lengkapi data sebelum melanjutkan</p>
+
+    <div class="form-container">
+      <form id="formData">
+        <div class="form-section">
+          <p class="section-title">Data Mahasiswa</p>
+
+          <div class="form-group full">
+            <label>Nama Lengkap <span class="wajib">*</span></label>
+            <input type="text" id="dNama" placeholder="Nama lengkap" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>NIM <span class="wajib">*</span></label>
+              <input type="text" id="dNIM" placeholder="Nomor Induk Mahasiswa" required autocomplete="off">
+              <p class="status-cek-nim" id="statusCekNIM"></p>
+            </div>
+            <div class="form-group">
+              <label>Semester <span class="wajib">*</span></label>
+              <select id="dSemester" required>
+                <option value="">-- Pilih Semester --</option>
+                <option>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6</option>
+                <option>7</option><option>8</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Kelas <span class="wajib">*</span></label>
+              <input type="text" id="dKelas" placeholder="Contoh: MK-3A Pagi" required>
+            </div>
+            <div class="form-group">
+              <label>Email <span class="wajib">*</span></label>
+              <input type="email" id="dEmail" placeholder="xxx@gmail.com" required>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnLanjutData">Lanjutkan →</button>
+      </form>
+    </div>
+    </div>
+    <a href="menu.html" class="back-fab" title="Kembali">←</a>
+  </div>
+
+  <!-- LANGKAH 2: PILIH AKSI -->
+  <div class="sembunyi" id="halamanPilih">
+    <div class="hero-wrap">
+    <p class="section-label">Mahasiswa - Inventaris</p>
+    <p class="section-sub">Pilih jenis transaksi :</p>
+
+    <!-- Ringkasan identitas -->
+    <div class="ringkasan-box ringkasan-sempit">
+      <div class="avatar">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="24" r="12" fill="currentColor"/>
+          <path d="M10 54 C10 40 19 34 32 34 C45 34 54 40 54 54 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="info">
+        <p class="nama" id="ringkasNama">-</p>
+        <p class="sub" id="ringkasInfo">-</p>
+      </div>
+      <div class="ringkasan-aksi">
+        <button class="ubah" data-klik="kembaliKeData">Ubah Data</button>
+        <button class="btn-history" data-klik="bukaRiwayat">History</button>
+        <button class="ubah btn-ganti-akun" data-klik="gantiAkun">Bukan Saya</button>
+      </div>
+    </div>
+
+    <div class="pilih-aksi">
+      <div class="cards-row">
+        <div class="card-choice kursor-klik" data-klik="tampilHalaman" data-arg="pinjam">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/>
+              <line x1="32" y1="20" x2="32" y2="44" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="20" y1="32" x2="44" y2="32" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>Peminjaman</h2>
+        </div>
+        <div class="card-choice kursor-klik" data-klik="tampilHalaman" data-arg="kembali">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/>
+              <line x1="20" y1="32" x2="44" y2="32" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>Pengembalian</h2>
+        </div>
+      </div>
+    </div>
+    </div>
+    <a href="menu.html" class="back-fab" title="Kembali">←</a>
+  </div>
+
+  <!-- LANGKAH 3a: FORM PINJAM -->
+  <div class="sembunyi" id="halamanPinjam">
+    <div class="hero-wrap">
+    <p class="section-label">Form Peminjaman</p>
+
+    <div class="form-container">
+      <form id="formPinjam">
+
+        <!-- Identitas (read-only, sudah diisi sebelumnya) -->
+        <div class="form-section bagian-pink">
+          <p class="section-title">Peminjam</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama</label>
+              <input class="input-terkunci" type="text" id="pinjamNamaTampil" disabled>
+            </div>
+            <div class="form-group">
+              <label>NIM</label>
+              <input class="input-terkunci" type="text" id="pinjamNIMTampil" disabled>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input class="input-terkunci" type="email" id="pinjamEmailTampil" disabled>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="section-title">Detail Peminjaman</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hari</label>
+              <input type="text" id="hari" readonly tabindex="-1" placeholder="Otomatis sesuai tanggal">
+            </div>
+            <div class="form-group">
+              <label>Tanggal <span class="wajib">*</span></label>
+              <input type="date" id="tanggal" required>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Komponen / Alat <span class="wajib">*</span></label>
+            <div class="komp-picker" id="kompPicker">
+              <div class="komp-chips" id="kompChips"></div>
+              <input type="text" id="kompCari" placeholder="Ketik untuk mencari komponen..." autocomplete="off">
+              <ul class="komp-list" id="kompList"></ul>
+            </div>
+          </div>
+          <div class="form-group full sembunyi" id="kondisiPinjamWrap">
+            <label>Kondisi Komponen Saat Dipinjam <span class="wajib">*</span></label>
+            <p class="komp-hint jarak-bawah-10">Periksa setiap komponen sebelum dibawa.</p>
+            <div id="kondisiPinjamList"></div>
+          </div>
+          <div class="form-group full">
+            <label>Workshop yang Digunakan <span class="wajib">*</span></label>
+            <input type="text" id="workshop" placeholder="Contoh: ISFAL 402" maxlength="200" required>
+          </div>
+          <div class="form-group full">
+            <label>Nama Pembimbing <span class="wajib">*</span></label>
+            <input type="text" id="pembimbing" placeholder="Nama dosen / pembimbing" required>
+          </div>
+          <div class="form-group full">
+            <label>Tujuan Peminjaman <span class="wajib">*</span></label>
+            <textarea id="tujuan" rows="3" placeholder="Jelaskan tujuan peminjaman alat." required></textarea>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="section-title">Jaminan <span class="wajib">*</span></p>
+          <div class="form-group full">
+            <label>Pilih jaminan yang diserahkan ke laboran</label>
+            <div class="jaminan-options" id="jaminanOptions">
+              <label class="jaminan-card"><input type="radio" name="jaminan" value="KTP"> KTP</label>
+              <label class="jaminan-card"><input type="radio" name="jaminan" value="KTM"> KTM</label>
+              <label class="jaminan-card"><input type="radio" name="jaminan" value="SIM"> SIM</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="section-title">Foto Komponen Sebelum Dipinjam <span class="teks-merah">*</span></p>
+          <div class="form-group full">
+            <div class="upload-area">
+              <input type="file" id="foto" accept="image/*">
+              <div class="ikon-besar">📷</div>
+              <p>Klik atau seret foto ke sini</p>
+              <p class="upload-hint">Format: JPG, PNG. Maks 1MB</p>
+            </div>
+            <p class="info-foto sembunyi" id="infoFoto"></p>
+            <button type="button" class="btn-kamera" id="btnKamera">Ambil Foto dengan Kamera</button>
+            <input type="file" id="fotoKamera" accept="image/*" capture="environment" hidden>
+            <div class="preview-foto-wrap" id="preview-container">
+              <img class="preview-foto" id="foto-preview">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="section-title">Laboran yang Bertugas <span class="wajib">*</span></p>
+          <div class="form-group full">
+            <label>Nama laboran yang melayani peminjaman</label>
+            <input type="text" id="laboranPinjam" placeholder="Ketik nama laboran yang bertugas" maxlength="100" autocomplete="off" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Ajukan Peminjaman</button>
+      </form>
+    </div>
+    </div>
+    <a href="#" class="back-fab" title="Kembali" data-klik="tampilHalaman" data-arg="pilih">←</a>
+  </div>
+
+  <!-- LANGKAH 3b: FORM KEMBALI -->
+  <div class="sembunyi" id="halamanKembali">
+    <div class="hero-wrap">
+    <p class="section-label">Form Pengembalian</p>
+
+    <div class="form-container">
+      <form id="formKembali">
+
+        <!-- Identitas (read-only) -->
+        <div class="form-section bagian-pink">
+          <p class="section-title">Peminjam</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama</label>
+              <input class="input-terkunci" type="text" id="kembaliNamaTampil" disabled>
+            </div>
+            <div class="form-group">
+              <label>NIM</label>
+              <input class="input-terkunci" type="text" id="kembaliNIMTampil" disabled>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input class="input-terkunci" type="email" id="kembaliEmailTampil" disabled>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="section-title">Komponen Dikembalikan</p>
+          <div class="form-group full">
+            <label>Pilih komponen yang dikembalikan <span class="wajib">*</span></label>
+            <div id="kembaliList" class="kembali-list"><p class="komp-hint">Memuat komponen yang kamu pinjam...</p></div>
+            <button type="button" class="btn-mini sembunyi" id="btnPilihSemuaKembali">Pilih semua</button>
+            <p class="komp-hint">Bisa mengembalikan lebih dari satu komponen sekaligus.</p>
+          </div>
+        </div>
+
+        <div class="form-section sembunyi" id="kondisiSection">
+          <p class="section-title">Kondisi Barang Dikembalikan</p>
+          <p class="komp-hint jarak-bawah-12">Tentukan kondisi untuk setiap komponen.</p>
+          <div id="kondisiList"></div>
+        </div>
+
+        <div class="form-section">
+          <p class="section-title">Foto Barang Dikembalikan <span class="wajib">*</span></p>
+          <div class="form-group full">
+            <div class="upload-area">
+              <input type="file" id="foto_kembali" accept="image/*">
+              <div class="ikon-besar">📷</div>
+              <p>Klik atau seret foto ke sini</p>
+              <p class="upload-hint">Format: JPG, PNG. Maks 1MB</p>
+            </div>
+            <p class="info-foto sembunyi" id="infoFotoKembali"></p>
+            <button type="button" class="btn-kamera" id="btnKameraKembali">Ambil Foto dengan Kamera</button>
+            <input type="file" id="fotoKameraKembali" accept="image/*" capture="environment" hidden>
+            <div class="preview-foto-wrap" id="preview-kembali">
+              <img class="preview-foto" id="foto-preview-kembali">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="section-title">Laboran yang Bertugas <span class="wajib">*</span></p>
+          <div class="form-group full">
+            <label>Nama laboran yang menerima pengembalian</label>
+            <input type="text" id="laboranKembali" placeholder="Ketik nama laboran yang bertugas" maxlength="100" autocomplete="off" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Konfirmasi Pengembalian</button>
+      </form>
+    </div>
+    </div>
+    <a href="#" class="back-fab" title="Kembali" data-klik="tampilHalaman" data-arg="pilih">←</a>
+  </div>
+
+  <!-- MODAL RIWAYAT PEMINJAMAN -->
+  <div class="riwayat-modal" id="modalRiwayat" data-klik-latar="tutupRiwayat">
+    <div class="riwayat-box">
+      <div class="riwayat-head">
+        <div>
+          <h3>Riwayat Peminjaman</h3>
+          <small id="riwayatSub">-</small>
+        </div>
+        <button class="riwayat-tutup" aria-label="Tutup" data-klik="tutupRiwayat">&times;</button>
+      </div>
+      <div class="riwayat-isi" id="riwayatIsi"></div>
+    </div>
+  </div>
+
+  <div class="modal sembunyi" id="modal-sukses">
+    <div class="modal-box">
+      <div class="modal-icon">✓</div>
+      <h2 id="modal-judul">Berhasil!</h2>
+      <p id="modal-pesan">Data berhasil disimpan.</p>
+      <button class="btn-submit btn-submit-modal" data-klik="tutupModal">Oke, Tutup</button>
+    </div>
+  </div>
+
+  <script src="../js/common.js?v=20261223a"></script>
+  <script src="../js/mahasiswa-inventaris.js?v=20261225a"></script>
+</body>
+</html>

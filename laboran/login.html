@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimISFAL - Login Laboran</title>
+  <link rel="stylesheet" href="../css/style.css?v=20261219e">
+  <link rel="stylesheet" href="../css/laboran-login.css?v=20261219e">
+</head>
+<body>
+
+  <header class="site-header">
+    <img src="../assets/logo-polibatam.png" alt="Polibatam" class="logo-img">
+    <div class="site-titles">
+      <h1>SimISFAL</h1>
+      <p class="st-sub1">Sistem Manajement Industrial Smart Factory & Automation Laboratory</p>
+      <p class="st-sub2">Politeknik Negeri Batam - Teknik Mekatronika</p>
+    </div>
+    <img src="../assets/logo-mekatronika.png" alt="Mekatronika" class="logo-img">
+  </header>
+
+  <div class="hero-wrap">
+    <p class="section-label">Laboran</p>
+
+    <!-- NOTIF: Ada permintaan akses ruangan menunggu (tampil walau belum login) -->
+    <div class="notif-akses-login" id="notifAksesLogin">
+      <span class="notif-ikon-login">!</span>
+      <div class="flex-1">
+        <p class="notif-judul">Ada permintaan akses ruangan baru</p>
+        <p class="notif-detail" id="notifAksesLoginDetail">Login untuk merespons permintaan mahasiswa.</p>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="icon-big">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="24" r="12" fill="currentColor"/>
+          <path d="M10 54 C10 40 19 34 32 34 C45 34 54 40 54 54 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <h2>Masuk Sebagai Laboran</h2>
+
+      <div class="jarak-bawah-4">
+        <label for="password">Password:</label>
+        <div class="input-password pw-wrap">
+          <input type="password" id="password" placeholder="Masukkan password" data-enter="doLogin">
+          <button type="button" class="pw-toggle" title="Lihat / sembunyikan password" aria-label="Lihat atau sembunyikan password" data-klik="togglePw" data-arg="password">
+            <svg class="ic-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="ic-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0112 19c-7 0-11-7-11-7a19.8 19.8 0 015.06-5.94M9.9 4.24A10.9 10.9 0 0112 4c7 0 11 7 11 7a19.7 19.7 0 01-3.17 4.19M14.12 14.12a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorMsg"></div>
+
+      <button class="btn-mauve" id="btnLogin" data-klik="doLogin">Login</button>
+
+    </div>
+  </div>
+
+  <a href="../index.html" class="back-fab" title="Kembali">←</a>
+
+  <script src="../js/common.js?v=20261219a"></script>
+  <script src="../js/laboran-login.js?v=20261219a"></script>
+
+</body>
+</html>

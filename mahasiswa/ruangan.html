@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimISFAL - Status Akses Ruangan</title>
+  <link rel="stylesheet" href="../css/style.css?v=20261219a">
+  <link rel="stylesheet" href="../css/mahasiswa-ruangan.css?v=20261219a">
+</head>
+<body>
+
+  <header class="site-header">
+    <img src="../assets/logo-polibatam.png" alt="Polibatam" class="logo-img">
+    <div class="site-titles">
+      <h1>SimISFAL</h1>
+      <p class="st-sub1">Sistem Manajement Industrial Smart Factory & Automation Laboratory</p>
+      <p class="st-sub2">Politeknik Negeri Batam - Teknik Mekatronika</p>
+    </div>
+    <img src="../assets/logo-mekatronika.png" alt="Mekatronika" class="logo-img">
+  </header>
+
+  <!-- HALAMAN INPUT NIM -->
+  <div id="halamanNIM">
+    <div class="hero-wrap">
+    <p class="section-label">Mahasiswa - Ruangan</p>
+
+    <div class="panel-card">
+      <div class="icon-big">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="27" cy="27" r="16" fill="none" stroke="currentColor" stroke-width="4"/>
+          <line x1="39" y1="39" x2="56" y2="56" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2>Masukan Nim Anda</h2>
+      <p class="desc">Masukkan NIM untuk melihat status akses ruangan laboratorium setelah melakukan scan RFID dan verifikasi wajah.</p>
+      <input type="text" id="inputNIM" placeholder="Contoh: 3322301001" maxlength="15" data-enter="cekStatusNIM">
+      <div class="error-box" id="errorNIM">NIM tidak ditemukan atau belum melakukan scan RFID.</div>
+      <button class="btn-mauve" data-klik="cekStatusNIM">Cek Status Akses</button>
+    </div>
+    </div>
+    <a href="menu.html" class="back-fab" title="Kembali">←</a>
+  </div>
+
+  <!-- HALAMAN STATUS AKSES -->
+  <div class="sembunyi" id="halamanStatus">
+    <div class="hero-wrap">
+    <p class="section-label">Status Akses Ruangan</p>
+    <p class="section-sub">Lab Mekatronika</p>
+
+    <div class="status-container">
+
+      <!-- Kartu mahasiswa -->
+      <div class="kartu-mahasiswa">
+        <div class="foto-ms">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="24" r="12" fill="currentColor"/>
+            <path d="M10 54 C10 40 19 34 32 34 C45 34 54 40 54 54 Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="info-ms">
+          <h3 id="msNama">-</h3>
+          <p id="msKelas">-</p>
+          <span class="nim-badge" id="msNIM">NIM: -</span>
+        </div>
+        <div class="waktu-ms">
+          <div class="jam" id="jamLive">--:--</div>
+          <div class="tgl" id="tglLive">--</div>
+        </div>
+      </div>
+
+      <!-- Status utama -->
+      <div class="status-card menunggu" id="statusCard">
+        <div class="status-icon-wrap" id="statusIcon">⏳</div>
+        <div class="status-label" id="statusLabel">Menunggu Persetujuan</div>
+        <p class="status-desc" id="statusDesc">Data kamu telah terkirim ke laboran.<br>Harap tunggu konfirmasi untuk membuka pintu.</p>
+        <div class="dots" id="dotsAnim">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+
+      <!-- Banner pintu terbuka -->
+      <div class="pintu-banner" id="pintuBanner">
+        <h3> Pintu Terbuka!</h3>
+        <p>Silakan masuk. Pintu akan terkunci kembali otomatis.</p>
+      </div>
+
+      <!-- Banner gagal -->
+      <div class="gagal-banner" id="gajalBanner">
+        <h3>Pintu Gagal Terbuka</h3>
+        <p>Sensor tidak mendeteksi pintu terbuka. Hubungi laboran.</p>
+      </div>
+
+      <!-- Step tracker -->
+      <div class="steps-card" id="stepsCard">
+        <div class="steps-title">TAHAPAN AKSES</div>
+        <div class="step-item">
+          <div class="step-dot done">✓</div>
+          <div class="step-info">
+            <div class="step-name">Scan RFID (KTM)</div>
+            <div class="step-sub">UID KTM terdeteksi & terdaftar</div>
+          </div>
+          <span class="step-stat done">Berhasil</span>
+        </div>
+        <div class="step-item">
+          <div class="step-dot done">✓</div>
+          <div class="step-info">
+            <div class="step-name">Verifikasi Wajah</div>
+            <div class="step-sub">Face recognition cocok</div>
+          </div>
+          <span class="step-stat done">Berhasil</span>
+        </div>
+        <div class="step-item">
+          <div class="step-dot active" id="s3dot">⏳</div>
+          <div class="step-info">
+            <div class="step-name">Persetujuan Laboran</div>
+            <div class="step-sub" id="s3sub">Menunggu konfirmasi dari laboran</div>
+          </div>
+          <span class="step-stat active" id="s3txt">Menunggu</span>
+        </div>
+        <div class="step-item">
+          <div class="step-dot wait" id="s4dot">4</div>
+          <div class="step-info">
+            <div class="step-name">Electromagnetic Door Lock</div>
+            <div class="step-sub">Kunci elektromagnetik dibuka</div>
+          </div>
+          <span class="step-stat wait" id="s4txt">Belum</span>
+        </div>
+        <div class="step-item">
+          <div class="step-dot wait" id="s5dot">5</div>
+          <div class="step-info">
+            <div class="step-name">Konfirmasi Sensor Pintu</div>
+            <div class="step-sub">Sensor magnetic verifikasi pintu terbuka</div>
+          </div>
+          <span class="step-stat wait" id="s5txt">Belum</span>
+        </div>
+      </div>
+
+      <!-- Info ruangan -->
+      <div class="info-ruangan">
+        <h4>INFORMASI RUANGAN</h4>
+        <div class="info-row"><span>Ruangan</span><span id="infoRuangan">Lab 506</span></div>
+        <div class="info-row"><span>Laboran yang Memverifikasi</span><span class="tebal" id="infoLaboran">-</span></div>
+        <div class="info-row"><span>Waktu Scan RFID</span><span id="infoWaktuScan">-</span></div>
+        <div class="info-row"><span>Status Saat Ini</span><span class="teks-status-awal" id="infoStatusSaatIni">Menunggu Persetujuan</span></div>
+      </div>
+
+      <button class="btn-cek-ulang" data-klik="kembaliKeNIM">Cek NIM Lain</button>
+
+    </div>
+    </div>
+    <a href="#" class="back-fab" title="Kembali" data-klik="kembaliKeNIM">←</a>
+  </div>
+
+  <script src="../js/common.js?v=20261219a"></script>
+  <script src="../js/mahasiswa-ruangan.js?v=20261219a"></script>
+
+</body>
+</html>

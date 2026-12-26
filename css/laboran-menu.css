@@ -1,0 +1,54 @@
+/* =============================================================================
+   SimISFAL — css/laboran-menu.css
+   Dipakai : laboran/menu.html
+   Isi     : gaya KHUSUS halaman ini. Gaya yang dipakai banyak halaman ada di css/style.css.
+   ============================================================================= */
+
+/* ───────────── CLASS DARI HTML (dulu ditulis sebagai style="..." di dalam HTML) ───────────── */
+.menu-isi { max-width: 700px; margin: 0 auto; padding: 36px 20px 40px; }
+.notif-akses-menu {
+  display: none;
+  background: #fef2f2;
+  border: 2px solid #dc2626;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  align-items: center;
+  gap: 12px;
+  animation: pulse 1s ease-in-out 3;
+}
+.notif-ikon-menu {
+  color: #dc2626;
+  font-size: 22px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+.tombol-lihat-akses {
+  margin-left: auto;
+  padding: 8px 16px;
+  background: #dc2626;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+.badge-akses {
+  display: none;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #dc2626;
+  color: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,252 @@
+/* =============================================================================
+   SimISFAL — css/laboran-ruangan.css
+   Dipakai : laboran/ruangan.html
+   Isi     : layout 2 kolom, bar status pintu & LED, kartu permintaan akses (Izinkan/Tolak), panel samping, daftar ruangan.
+   Catatan : gaya yang dipakai banyak halaman ada di css/style.css; file ini hanya gaya
+             yang KHUSUS untuk halaman tersebut.
+   ============================================================================= */
+
+/* ───────────── LAYOUT UTAMA (grid 2 kolom) ───────────── */
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+.main-grid > * { min-width: 0; }   /* cegah isi (tabel/foto) melebarkan halaman */
+@media(max-width:900px){ .main-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== TAMPILAN HP ===== */
+/* Mencegah halaman melebar ke samping (tabel log lebar). Khusus halaman ini, sengaja tidak di style.css
+   karena overflow-x pada html/body bisa mengganggu header menempel (sticky) di halaman lain. */
+html, body { max-width: 100%; overflow-x: hidden; }
+@media (max-width: 640px) {
+  .pintu-bar { padding: 12px 14px; gap: 10px 16px; }
+  .notif-card { margin-bottom: 14px; }
+  .aksi-row { gap: 8px; }
+  .aksi-row button { padding: 12px 6px; font-size: 16px; }
+  .main-grid { gap: 14px; }
+}
+
+/* ───────────── BAR STATUS PINTU ───────────── */
+.pintu-bar {
+  background: white; border-radius: 14px; padding: 16px 20px;
+  border: 1px solid #e3c3ca; display: flex; align-items: center;
+  gap: 20px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.pintu-bar h4 { font-size: 16px; font-weight: 700; color: #6C001B; }
+.led-wrap { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+
+/* ───────────── KARTU PERMINTAAN AKSES (Izinkan / Tolak) ───────────── */
+.notif-card {
+  background: white; border-radius: 16px; border: 2px solid #e3c3ca;
+  overflow: hidden; margin-bottom: 20px;
+}
+.notif-card.ada-request {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 4px rgba(245,158,11,0.1);
+  animation: glow 1.5s ease-in-out 4;
+}
+@keyframes glow { 0%,100%{ box-shadow:0 0 0 4px rgba(245,158,11,0.1); } 50%{ box-shadow:0 0 0 10px rgba(245,158,11,0.2); } }
+
+.notif-header {
+   background: #6C001B;
+  color: white; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.notif-header h3 { font-size: 16px; font-weight: 700; }
+
+.pemohon-row {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+}
+.pemohon-info h3 { font-size:17px; font-weight:800; }
+.pemohon-info p  { font-size:15px; color:#6b5a5d; margin-top:3px; }
+.pemohon-nim { display:inline-block; background:#fdf4f5; color:#6C001B; font-size: 16px; font-weight:700; padding:3px 10px; border-radius:20px; margin-top:5px; }
+.waktu-req  { margin-left:auto; text-align:right; }
+.waktu-req .jam { font-size:20px; font-weight:800; color:#6C001B; }
+
+.aksi-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.btn-approve { padding:14px; background:linear-gradient(135deg,#16a34a,#15803d); color:white; border:none; border-radius:12px; font-size:16px; font-weight:800; cursor:pointer; transition:opacity 0.2s; }
+.btn-approve:hover { opacity:0.9; }
+.btn-tolak   { padding:14px; background:linear-gradient(135deg,#dc2626,#b91c1c); color:white; border:none; border-radius:12px; font-size:16px; font-weight:800; cursor:pointer; transition:opacity 0.2s; }
+.btn-tolak:hover { opacity:0.9; }
+
+/* ───────────── PANEL SAMPING & KONTROL PINTU ───────────── */
+.sidebar-card { background:white; border-radius:14px; border:1px solid #e3c3ca; overflow:hidden; margin-bottom:16px; }
+.sidebar-hdr  { background:#6C001B; padding:14px 20px; border-bottom:1px solid #6C001B; font-size:15px; font-weight:700; color:#fff; }    .info-row2 { display:flex; justify-content:space-between; padding:10px 16px; font-size:16px; border-bottom:1px solid #fdf4f5; }
+.info-row2:last-child { border-bottom:none; }
+.info-row2 span:first-child { color:#6b5a5d; }
+
+.ctrl-btn { width:100%; padding:10px; border:none; border-radius:8px; font-size:16px; font-weight:600; cursor:pointer; margin-bottom:8px; transition:opacity 0.2s; }
+.ctrl-btn:hover { opacity:0.85; }
+.ctrl-btn:last-child { margin-bottom:0; }
+
+/* ───────────── DAFTAR & FORM RUANGAN ───────────── */
+.ruangan-select-bar { justify-content:space-between; }
+.ruangan-select-bar select {
+  padding:9px 14px; border-radius:8px; border:1.5px solid #e3c3ca;
+  font-size:16px; font-weight:700; color:#6C001B; background:white; cursor:pointer;
+}
+.search-ruangan { width:100%; padding:9px 12px; border:1.5px solid #e3c3ca; border-radius:8px; font-size:16px; margin-bottom:10px; }
+.search-ruangan:focus { outline:none; border-color:#6C001B; }
+.list-ruangan-item {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:9px 10px; border-radius:8px; margin-bottom:6px; background:#fdf4f5;
+  border:1px solid #eadde0; font-size: 16px;
+}
+.list-ruangan-item.aktif { border-color:#6C001B; background:#f6dde1; }
+.list-ruangan-item .nama-r { font-weight:700; color:#3a1017; }
+.list-ruangan-item .sub-r { color:#a98d92; font-size: 16px; }
+.list-ruangan-item .aksi-r button {
+  border:none; background:transparent; cursor:pointer; font-size:16px; padding:2px 4px; color:#6b5a5d;
+}
+.list-ruangan-item .aksi-r button:hover { color:#6C001B; }
+.badge-menunggu-mini {
+  background:#dc2626; color:white; font-size:16px; font-weight:800;
+  border-radius:20px; padding:1px 7px; margin-left:6px;
+}
+.form-ruangan input, .form-ruangan select {
+  width:100%; padding:9px 10px; border:1.5px solid #e3c3ca; border-radius:8px;
+  font-size:16px; margin-bottom:8px;
+}
+.form-ruangan label { font-size: 16px; font-weight:700; color:#6b5a5d; display:block; margin-bottom:3px; }
+
+/* ───────────── KOTAK NAMA LABORAN YANG MEMVERIFIKASI ───────────── */
+/* Wajib diisi sebelum tombol Izinkan / Tolak berfungsi */
+.verifikator-box { margin-bottom: 14px; }
+.verifikator-label { display: block; font-size: 16px; font-weight: 700; color: #6C001B; margin-bottom: 6px; }
+.verifikator-label .wajib { color: #dc2626; }
+.verifikator-input {
+  width: 100%; padding: 12px 14px; box-sizing: border-box;
+  border: 1.5px solid #e3c3ca; border-radius: 12px; font-size: 16px; font-family: inherit;
+}
+.verifikator-input.salah { border-color: #dc2626; }                 /* kosong saat tombol ditekan */
+.verifikator-error { display: none; color: #dc2626; font-size: 16px; font-weight: 600; margin-top: 6px; }
+.verifikator-error.tampil { display: block; }
+.verifikator-hint { font-size: 16px; color: #a98d92; margin-top: 6px; }
+
+/* ───────────── CLASS DARI HTML (dulu ditulis sebagai style="..." di dalam HTML) ───────────── */
+.baris-judul-ruangan { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.badge-permintaan-baru {
+  display: none;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+.judul-ikon { display: flex; align-items: center; gap: 8px; }
+.ikon-18 { width: 18px; height: 18px; }
+.isi-notif { padding: 20px; }
+.ikon-kosong { width: 40px; height: 40px; margin: 0 auto 12px; }
+.kosong-judul { font-size: 16px; font-weight: 600; }
+.kosong-detail { font-size: 16px; margin-top: 6px; }
+.alat-log { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.input-log-cari {
+  padding: 7px 32px;
+  border: 1.5px solid #e3c3ca;
+  border-radius: 6px;
+  font-size: 16px;
+  min-width: 160px;
+}
+.input-log-tanggal {
+  padding: 7px 15px;
+  border: 1.5px solid #e3c3ca;
+  border-radius: 6px;
+  font-size: 16px;
+  color: #6b5a5d;
+}
+.btn-log-garis {
+  padding: 7px 15px;
+  background: #fff;
+  color: #6C001B;
+  border: 1.5px solid #6C001B;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-log-solid {
+  padding: 7px 15px;
+  background: #6C001B;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-log-solid-tebal {
+  padding: 7px 15px;
+  background: #6C001B;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-log-hapus {
+  padding: 7px 15px;
+  background: #fdecec;
+  color: #dc2626;
+  border: 1px solid #f6c4c4;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tabel-lebar-800 { min-width: 800px; }
+.sidebar-hdr-flex { display: flex; justify-content: space-between; align-items: center; }
+.btn-toggle-ruangan {
+  border: 1.5px solid #e3c3ca;
+  background: #fff;
+  color: #6C001B;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.isi-sidebar { padding: 14px 16px; }
+.form-ruangan-kotak {
+  display: none;
+  margin-bottom: 14px;
+  padding: 12px;
+  background: #fdf4f5;
+  border-radius: 10px;
+  border: 1px solid #eadde0;
+}
+.baris-tombol-form { display: flex; gap: 8px; margin-top: 6px; }
+.btn-simpan-ruangan {
+  flex: 1;
+  padding: 9px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-batal-ruangan {
+  flex: 1;
+  padding: 9px;
+  background: #f0dde1;
+  color: #3a1017;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.daftar-ruangan-kosong { font-size: 15px; color: #a98d92; text-align: center; padding: 10px 0; }
+.info-esp32 { font-size: 15px; color: #6b5a5d; margin-bottom: 12px; }
+.kode-esp32 { font-size: 15px; color: #6C001B; }
+.ctrl-btn-buka { background: #AA7272; color: white; }
+.ctrl-btn-netral { background: #fdf4f5; color: #3a1017; }
+.hdr-bahaya { background: #fef2f2; color: #dc2626; }
+.alert-gagal-teks { font-size: 15px; color: #dc2626; font-weight: 600; }
+.alert-gagal-detail { font-size: 15px; color: #6b5a5d; margin-top: 4px; }
+.alat-log .tabel-wrapper { flex: 1 1 100%; }

@@ -1,0 +1,109 @@
+/* =============================================================================
+   SimISFAL — css/laboran-inventaris.css
+   Dipakai : laboran/inventaris.html
+   Isi     : tab, kartu BLE tag, form kelola komponen, tombol aksi tabel, pengelompokan baris peminjam.
+   Catatan : gaya yang dipakai banyak halaman ada di css/style.css; file ini hanya gaya
+             yang KHUSUS untuk halaman tersebut.
+   ============================================================================= */
+
+/* ───────────── TAB ───────────── */
+.tab-bar {
+  display: flex; gap: 4px; margin-bottom: 20px;
+  background: white; border-radius: 12px; padding: 6px;
+  border: 1px solid #e3c3ca; width: fit-content;
+}
+.tab-btn {
+  padding: 9px 20px; border-radius: 8px; border: none;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  background: transparent; color: #6b5a5d; transition: all 0.2s;
+}
+.tab-btn.active { background: #6C001B; color: white; }
+/* ───────────── KARTU BLE TAG ───────────── */
+.ble-card {
+  background: #6C001B;
+  border-radius: 14px; padding: 20px 24px; color: white; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.ble-card .icon { width: 36px; height: 36px; flex-shrink: 0; }
+.ble-card .icon svg { width: 100%; height: 100%; }
+.ble-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.ble-card p  { font-size: 15px; opacity: 0.85; }
+.ble-card a  { margin-left: auto; padding: 10px 20px; background: rgba(255,255,255,0.2); color: white; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 700; border: 1.5px solid rgba(255,255,255,0.4); flex-shrink: 0; transition: background 0.2s; }
+.ble-card a:hover { background: rgba(255,255,255,0.3); }
+/* ───────────── FORM KELOLA KOMPONEN ───────────── */
+.kelola-form { background: white; border-radius: 14px; border: 1px solid #e3c3ca; padding: 24px; margin-bottom: 20px; }
+#form-title {
+background: #6C001B;
+color: #fff;
+margin: -24px -24px 20px;
+padding: 14px 20px;
+border-bottom: none;
+border-radius: 13px 13px 0 0;
+font-size: 15px;}
+/* ───────────── TOMBOL AKSI ───────────── */
+/* Beberapa class di bawah (.btn-tambah, .btn-edit, .btn-del, .input-tgl) JUGA ada di css/style.css.
+   Itu disengaja: style.css = tampilan umum, di sini = tampilan khusus halaman Inventaris.
+   Supaya jelas dan tidak bergantung pada urutan file, semuanya diberi awalan .pg-laboran-inventaris
+   (class di <body> halaman ini), jadi hanya berlaku di halaman ini. Yang ditulis hanya yang BEDA
+   dari style.css (bentuk, border, font, efek hover tetap mengikuti style.css). */
+.pg-laboran-inventaris .btn-tambah { background: #16a34a; }
+.pg-laboran-inventaris .btn-edit { padding: 5px 12px; background: #f6dde1; color: #6C001B; font-size: 14px; margin-right: 6px; }
+/* ───────────── FILTER TANGGAL & PENGELOMPOKAN BARIS TABEL ───────────── */
+.pg-laboran-inventaris .filter-row input.input-tgl { flex: 0 0 auto; min-width: 150px; }
+.tabel-utama tbody tr.grp-first td { border-top: 2px solid #e3c3ca; }
+.tabel-utama tbody tr.grp-first:first-child td { border-top: none; }
+.tabel-utama tbody tr.grp-sub td { border-bottom-style: dashed; }
+.info-tgl { font-size: 14px; color: #6b5a5d; margin: -6px 0 12px; }
+.pg-laboran-inventaris .btn-del { padding: 5px 12px; background: #fee2e2; color: #dc2626; font-size: 14px; }
+
+/* ───────────── TAB BLE: status, waktu update, jumlah terdaftar ───────────── */
+#tabelBLE { min-width: 640px; }
+.ble-status { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.ble-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ble-status.lab    { color: #16a34a; }
+.ble-status.luar   { color: #dc2626; }
+.ble-status.pinjam { color: #d97706; }
+.ble-status.belum  { color: #a98d92; }
+.ble-update { font-size: inherit; color: #3a1017; white-space: nowrap; }
+.ble-update.basi { color: #a98d92; }
+.ble-judul { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ble-judul small { font-weight: 600; color: #6b5a5d; }
+
+/* ───────────── TAMPILAN HP ───────────── */
+@media (max-width: 640px) {
+  .tab-bar { width: 100%; box-sizing: border-box; gap: 2px; padding: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tab-btn { flex: 1 0 auto; padding: 9px 12px; font-size: 14px; white-space: nowrap; }
+  .ble-card { flex-wrap: wrap; padding: 16px; gap: 12px; }
+  .ble-card > div:nth-child(2) { flex: 1 1 0; min-width: 0; }
+  .ble-card a { margin-left: 0; width: 100%; text-align: center; box-sizing: border-box; }
+  .kelola-form { padding: 16px; }
+  #form-title { margin: -16px -16px 16px; }
+  #tabelBLE { min-width: 560px; }
+}
+
+/* ───────────── JENIS FONT SERAGAM (Georgia, sama dengan judul & halaman lain) ───────────── */
+.dashboard-page, .dashboard-page * { font-family: Georgia, 'Gelasio', 'Times New Roman', 'Cambria', serif; }
+#tabelBLE .ble-link, #tabelBLE td, #tabelBLE th { font-size: 15px; }
+
+/* ───────────── CLASS DARI HTML (dulu ditulis sebagai style="..." di dalam HTML) ───────────── */
+.btn-export-garis { background: #fff; color: #6C001B; border: 1.5px solid #6C001B; }
+.kartu-ble { background: white; border-radius: 14px; border: 1px solid #e3c3ca; overflow: hidden; }
+.ble-judul-bar {
+  background: #fdf4f5;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e3c3ca;
+  font-size: 15px;
+  font-weight: 700;
+  color: #6C001B;
+}
+.modal-foto {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.foto-layar-penuh { max-width: 90vw; max-height: 85vh; border-radius: 12px; border: 3px solid white; }
+.keterangan-foto { color: white; margin-top: 12px; font-size: 15px; }

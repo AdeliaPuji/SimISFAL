@@ -1,0 +1,588 @@
+/* =========================================================================
+   DAFTAR ISI (bagian-bagian di file ini, berurutan dari atas):
+     - BODY
+     - SITE HEADER (bar maroon, identik di kedua tema)
+     - HERO WRAP (background gedung — cuma dipakai tema baru)
+     - LABEL / JUDUL SEKSI
+     - LANDING PAGE (role picker awal)
+     - CARD PILIHAN gaya outline (dipakai tema baru: mahasiswa/laboran menu)
+     - PANEL CARD (kotak putih solid tengah — login, dsb)
+     - PAGE HEADER + TOMBOL KEMBALI (identik di kedua tema)
+     - PILIH MENU
+     - FORM (dipakai tema : data diri / pinjam / kembali)
+     - KONDISI BARANG
+     - MODAL
+     - DASHBOARD PAGE (laboran)
+     - Kartu ringkasan identitas (langkah 2 inventaris — tema baru)
+     - STATUS AKSES RUANGAN (tema baru — halaman mahasiswa)
+     - STATUS CARD (dipakai halaman status akses ruangan mahasiswa)
+     - RESPONSIVE
+     - LOADING (tanda bulat berputar saat mengirim)
+     - TOMBOL LIHAT / SEMBUNYIKAN PASSWORD (dipakai login & pengaturan)
+   ========================================================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Nama variabel dari tema baru (dipakai sebagai variabel utama) */
+  --maroon: #6C001B;
+  --maroon-dark: #47000f;
+  --maroon-soft: #8a1a34;
+  --mauve: #AA7272;
+  --mauve-dark: #8f5c5c;
+  --pink-border: #e3c3ca;
+  --pink-bg: #fdf4f5;
+  --page-bg: #fbeff1;
+
+  /* Warna status — nilainya sama di kedua tema lama, jadi cukup 1 set */
+  --hijau: #16a34a;
+  --merah: #dc2626;
+  --kuning: #d97706;
+  --abu: #6b5a5d;
+  --abu-muda: #a98d92;
+  --border: #eadde0;
+}
+
+/* Gelasio = font gratis yang bentuknya identik dengan Georgia; dipakai otomatis di perangkat yang tidak punya Georgia (mis. sebagian HP Android) */
+@font-face { font-family: 'Gelasio'; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/fonts/gelasio-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Gelasio'; font-weight: 700 900; font-style: normal; font-display: swap; src: url('../assets/fonts/gelasio-latin-700-normal.woff2') format('woff2'); }
+
+/* ===================== BODY ===================== */
+/* Default = tampilan tema baru (Georgia, tanpa foto langsung di body —
+   foto dipasang lewat .hero-wrap di dalam halaman) */
+body {
+  font-family: Georgia, 'Gelasio', 'Times New Roman', 'Cambria', serif;
+  background-color: var(--page-bg);
+  color: #3a1017;
+  min-height: 100vh;
+  min-height: 100dvh;   /* HP: tinggi layar yang benar (tidak terpotong bar browser) */
+}
+html { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+
+/* BACKGROUND GEDUNG — satu lapisan tetap di belakang SEMUA halaman.
+   Dulu: background-attachment: fixed di body (+ di .hero-wrap). Safari iPhone tidak mendukungnya, dan
+   .hero-wrap hanya setinggi isi halamannya, jadi di HP foto terpotong / berhenti sebelum dasar layar.
+   Sekarang: pseudo-element fixed selebar & setinggi layar -> selalu penuh sampai bawah di HP maupun desktop. */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.25)), url('../assets/bg-hero.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+/* Tombol, kolom isian, dropdown & kotak teks tidak otomatis memakai font halaman (bawaan browser: sans / monospace),
+   jadi dipaksa mengikuti font halaman agar seragam di semua halaman. */
+button, input, select, textarea { font-family: inherit; }
+
+/* ===================== SITE HEADER (bar maroon, identik di kedua tema) ===================== */
+.site-header {
+  background: var(--maroon);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  font-family: Georgia, 'Gelasio', 'Times New Roman', 'Cambria', serif;
+}
+.site-header .logo-img { height: 62px; width: auto; flex-shrink: 0; }
+.site-header .site-titles { text-align: center; flex: 1; }
+.site-header .site-titles h1 { font-size: 30px; font-weight: 800; letter-spacing: .5px; line-height: 1.1; }
+.site-header .site-titles .st-sub1 { font-size: 18px; font-weight: 400; margin-top: 2px; }
+.site-header .site-titles .st-sub2 { font-size: 12px; opacity: .85; margin-top: 2px; }
+.header-link {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
+  color: #fff; font-size: 14px; font-weight: 600; padding: 6px 14px;
+  border-radius: 20px; cursor: pointer; flex-shrink: 0; transition: background .2s;
+  font-family: inherit; text-decoration: none; display: inline-block;
+}
+.header-link:hover { background: rgba(255,255,255,.22); }
+
+@media (max-width: 640px) {
+  .site-header { padding: 10px 14px; }
+  .site-header .logo-img { height: 40px; }
+  .site-header .site-titles h1 { font-size: 19px; }
+  .site-header .site-titles .st-sub1 { font-size: 12px; }
+  .site-header .site-titles .st-sub2 { font-size: 9px; }
+}
+
+/* ===================== HERO WRAP (background gedung — cuma dipakai tema baru) ===================== */
+.hero-wrap {
+  position: relative;
+  min-height: calc(100vh - 92px);
+  min-height: calc(100dvh - 92px);
+  padding: 48px 20px 110px;   /* background gedung ada di body::before */
+}
+
+/* ===================== LABEL / JUDUL SEKSI ===================== */
+.greeting {
+  text-align: center; color: var(--maroon);
+  font-size: 26px; font-weight: 600; line-height: 1.45; margin-bottom: 38px;
+}
+.section-label {
+  text-align: center; color: var(--maroon);
+  font-size: 26px; font-weight: 800; text-decoration: underline;
+  text-underline-offset: 6px; margin-bottom: 10px;
+  font-family: Georgia, 'Gelasio', 'Times New Roman', 'Cambria', serif;
+}
+.section-sub {
+  text-align: center; color: var(--maroon-soft);
+  font-size: 18px; margin-bottom: 34px;
+  font-family: Georgia, 'Gelasio', 'Times New Roman', 'Cambria', serif;
+}
+/* Tema lama pakai ukuran sedikit lebih kecil — dipertahankan biar sama persis kayak sebelumnya */
+body.tema-lama .section-sub { font-size: 16px; margin-bottom: 30px; }
+
+.icon-24 { display: inline-flex; width: 24px; height: 24px; flex-shrink: 0; }
+.icon-24 svg { width: 100%; height: 100%; }
+
+/* ===================== LANDING PAGE (role picker awal) ===================== */
+.role-cards { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.role-card {
+  text-decoration: none; background: rgba(255,255,255,.6); border-radius: 18px;
+  padding: 36px 40px; width: 220px; text-align: center; border: 2px solid var(--maroon);
+  transition: all 0.2s ease; color: #3a1017;
+}
+.role-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.92); box-shadow: 0 12px 26px rgba(108,0,27,.18); }
+.role-icon { font-size: 48px; margin-bottom: 16px; color: var(--maroon); display: flex; justify-content: center; }
+.role-icon svg { width: 48px; height: 48px; }
+.role-card h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+.role-card p { font-size: 15px; color: var(--abu); line-height: 1.5; }
+
+/* ===================== CARD PILIHAN gaya outline (dipakai tema baru: mahasiswa/laboran menu) ===================== */
+.cards-row { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; max-width: 720px; margin: 0 auto; }
+.card-choice {
+  background: rgba(255,255,255,.6); border: 2px solid var(--maroon); border-radius: 18px;
+  width: 220px; padding: 38px 22px 30px; text-align: center; text-decoration: none;
+  color: var(--maroon); cursor: pointer; transition: all .2s ease; display: block;
+}
+.card-choice:hover { transform: translateY(-4px); background: rgba(255,255,255,.92); box-shadow: 0 12px 26px rgba(108,0,27,.18); }
+.card-choice .icon-wrap { width: 62px; height: 62px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; color: var(--maroon); }
+.card-choice .icon-wrap svg { width: 100%; height: 100%; }
+.card-choice h2 { font-size: 20px; font-weight: 800; }
+.card-choice p { font-size: 14.5px; margin-top: 8px; color: var(--maroon-soft); line-height: 1.5; }
+
+/* ===================== PANEL CARD (kotak putih solid tengah — login, dsb) ===================== */
+.panel-card {
+  background: #fff; border: 2px solid var(--maroon); border-radius: 26px;
+  max-width: 420px; margin: 10px auto 0; padding: 42px 36px; text-align: center;
+  box-shadow: 0 14px 34px rgba(108,0,27,.14);
+}
+.panel-card .icon-big { width: 68px; height: 68px; margin: 0 auto 18px; color: var(--maroon); }
+.panel-card .icon-big svg { width: 100%; height: 100%; }
+.panel-card h2 { color: var(--maroon); font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+.panel-card p.desc { font-size: 15px; color: var(--abu); margin-bottom: 24px; line-height: 1.65; }
+.panel-card label { display: block; text-align: left; font-size: 15px; font-weight: 700; color: var(--maroon); margin-bottom: 6px; }
+.panel-card input[type="text"], .panel-card input[type="password"] {
+  width: 100%; padding: 13px 16px; border: 1.5px solid var(--maroon);
+  border-radius: 30px; font-size: 16px; text-align: center; margin-bottom: 18px;
+  font-family: inherit; color: #3a1017; background: var(--pink-bg);
+}
+.panel-card input:focus { outline: none; border-color: var(--maroon-dark); background: #fff; }
+.panel-card .input-password { position: relative; }
+.panel-card .input-password input { padding-right: 44px; }
+
+.btn-mauve {
+  width: 100%; padding: 14px; background: var(--mauve);
+  border: 2px solid var(--maroon); color: #33080f;
+  font-family: inherit; font-weight: 700; font-size: 18px;
+  border-radius: 30px; cursor: pointer; transition: background .2s;
+}
+.btn-mauve:hover { background: var(--mauve-dark); }
+.btn-mauve:disabled { opacity: .7; cursor: default; }
+
+.error-box {
+  background: #fdecec; color: var(--merah); border: 1px solid #f6c4c4;
+  border-radius: 10px; padding: 10px 14px; font-size: 15px;
+  text-align: center; margin-top: -6px; margin-bottom: 14px; display: none;
+}
+.pesan-error {
+  background: #fef2f2; color: var(--merah); border: 1px solid #fecaca;
+  border-radius: 8px; padding: 10px 14px; font-size: 15px;
+  text-align: center; margin-top: 8px;
+}
+
+/* ===================== PAGE HEADER + TOMBOL KEMBALI (identik di kedua tema) ===================== */
+.back-fab {
+  position: fixed; left: 24px; bottom: 24px;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--maroon); color: #fff !important;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 20px; border: none; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25); z-index: 150; transition: background .2s;
+  font-family: Arial, Helvetica, sans-serif
+}
+.back-fab:hover { background: var(--maroon-dark); }
+
+/* ===================== PILIH MENU ===================== */
+.pilih-aksi { display: flex; flex-direction: column; align-items: center; padding: 6px 20px 20px; }
+
+/* ===================== FORM (dipakai tema : data diri / pinjam / kembali) ===================== */
+.form-container { max-width: 700px; margin: 0 auto; padding: 6px 4px 20px; }
+.form-section {
+  background: rgba(255,255,255,.92); border-radius: 16px; padding: 24px;
+  margin-bottom: 20px; border: 1.5px solid var(--maroon);
+}
+.section-title {
+  font-size: 16px; font-weight: 700; color: var(--maroon);
+  margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--pink-bg);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; margin-bottom: 16px; }
+.form-group label { font-size: 15px; font-weight: 600; color: var(--maroon); }
+.wajib { color: var(--mauve-dark); }
+.form-group input, .form-group select, .form-group textarea {
+  padding: 10px 14px; border: 1.5px solid var(--pink-border); border-radius: 10px;
+  font-size: 15px; color: #3a1017; background: var(--pink-bg);
+  transition: border .2s; font-family: inherit;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--maroon); background: #fff;
+}
+.upload-area {
+  border: 2px dashed var(--maroon); border-radius: 12px; padding: 24px;
+  text-align: center; cursor: pointer; background: var(--pink-bg); position: relative; transition: background .2s;
+}
+.upload-area:hover { background: #f6dde1; }
+.upload-area p { font-size: 15px; color: var(--maroon); margin-top: 8px; font-weight: 500; }
+.upload-hint { font-size: 12px !important; color: var(--abu-muda) !important; font-weight: 400 !important; }
+.upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; border: none; padding: 0; }
+
+/* .btn-submit beda bentuk cukup jauh di 2 tema -> tetap dipisah supaya
+   tampilan pengaturan.html (tema lama) TIDAK berubah dari sebelumnya */
+.btn-submit {
+  width: 100%; padding: 14px;
+  background: var(--mauve); border: 2px solid var(--maroon);
+  color: #33080f; border-radius: 30px;
+  font-size: 17px; font-weight: 700; cursor: pointer; transition: background .2s;
+  font-family: inherit;
+}
+.btn-submit:hover { background: var(--mauve-dark); }
+body.tema-lama .btn-submit {
+  background: var(--maroon);
+  border: none; border-radius: 10px; color: white;
+}
+body.tema-lama .btn-submit:hover { opacity: 0.9; background: var(--maroon-dark); }
+
+/* ===== KONDISI BARANG ===== */
+.kondisi-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 6px; }
+.kondisi-card {
+  border: 2px solid var(--pink-border); border-radius: 14px; padding: 20px 16px;
+  cursor: pointer; transition: all .2s; display: block; background: #fff;
+}
+.kondisi-card:hover { border-color: var(--maroon); background: var(--pink-bg); }
+.kondisi-card input[type="radio"] { display: none; }
+.kondisi-card.selected-oke { border-color: var(--hijau); background: #f0fdf4; }
+.kondisi-card.selected-tidak { border-color: var(--merah); background: #fef2f2; }
+.kondisi-content { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.kondisi-label { font-size: 18px; font-weight: 700; color: #3a1017; }
+.kondisi-desc { font-size: 15px; color: var(--abu); line-height: 1.5; }
+
+/* ===== MODAL ===== */
+.modal { position: fixed; inset: 0; background: rgba(60,10,17,.45); display: flex; align-items: center; justify-content: center; z-index: 999; }
+.modal-box { background: #fff; border-radius: 20px; padding: 40px; text-align: center; max-width: 360px; width: 90%; border: 2px solid var(--maroon); }
+.modal-icon { width: 60px; height: 60px; background: var(--maroon); color: #fff; border-radius: 50%; font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.modal-box h2 { color: var(--maroon); margin-bottom: 10px; }
+.modal-box p { color: var(--abu); font-size: 15px; line-height: 1.6; }
+
+/* ===================== DASHBOARD PAGE (laboran) ===================== */
+.dashboard-page { padding: 20px 24px 40px; max-width: 1500px; margin: 0 auto; }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.stat-card { background: white; border-radius: 12px; padding: 20px; border: 1px solid var(--pink-border); text-align: center; }
+.stat-label { font-size: 14px; color: var(--abu); margin-bottom: 8px; font-weight: 500; }
+.stat-number { font-size: 32px; font-weight: 800; color: var(--maroon); }
+
+.filter-row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.filter-row input, .filter-row select { padding: 10px 14px; border: 1.5px solid var(--pink-border); border-radius: 8px; font-size: 15px; background: white; color: #1e293b; font-family: inherit; }
+.filter-row input { flex: 1; min-width: 200px; }
+.filter-row input:focus, .filter-row select:focus { outline: none; border-color: var(--mauve); }
+
+.btn-export { padding: 10px 18px; background: var(--maroon); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+.btn-export:hover { opacity: 0.85; }
+
+.btn-hapus { padding: 10px 18px; background: #fee2e2; color: var(--merah); border: 1px solid #fecaca; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-hapus:hover { background: var(--merah); color: white; }
+
+.btn-tambah { padding: 10px 18px; background: var(--maroon); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; font-family: inherit; }
+.btn-tambah:hover { opacity: 0.85; }
+
+.btn-edit { padding: 5px 10px; background: var(--maroon); color: #fff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; font-family: inherit; }
+.btn-edit:hover { opacity: 0.85; }
+
+.btn-del { padding: 5px 10px; background: var(--maroon); color: #fff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; font-family: inherit; }
+.btn-del:hover { opacity: 0.85; }
+
+.tabel-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid var(--pink-border); background: #fff; }
+
+.tabel-utama { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 900px; background: #fff; }
+.tabel-utama thead tr { background: var(--maroon); color: white; }
+.tabel-utama th { padding: 14px 12px; text-align: left; font-weight: 600; white-space: nowrap; }
+.tabel-utama td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; background: #fff; }
+.tabel-utama tbody tr:hover { background: var(--pink-bg); }
+.tabel-utama tbody tr:hover td { background: var(--pink-bg); }
+.tabel-utama tbody tr:last-child td { border-bottom: none; }
+
+.badge { display: inline-block; font-size: 13px; font-weight: 700; }
+.badge-dipinjam { color: var(--kuning); }
+.badge-kembali  { color: var(--hijau); }
+.badge-oke      { color: var(--hijau); }
+.badge-rusak    { color: var(--merah); }
+.badge-diizinkan { color: var(--hijau); }
+.badge-ditolak  { color: var(--merah); }
+.badge-menunggu { color: var(--kuning); }
+
+.ble-link { color: var(--mauve); text-decoration: none; font-size: 14px; font-weight: 500; }
+.ble-link:hover { text-decoration: underline; }
+
+/* ===================== Kartu ringkasan identitas (langkah 2 inventaris — tema baru) ===================== */
+.ringkasan-box { background: rgba(255,255,255,.92); border-radius: 16px; padding: 16px 20px; border: 1.5px solid var(--maroon); margin: 0 auto 24px; display: flex; align-items: center; gap: 14px; }
+.ringkasan-box .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--maroon); display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+.ringkasan-box .avatar svg { width: 26px; height: 26px; }
+.ringkasan-box .info { flex: 1; }
+.ringkasan-box .info .nama { font-size: 16px; font-weight: 700; color: #3a1017; }
+.ringkasan-box .info .sub { font-size: 14px; color: var(--abu); margin-top: 2px; }
+.ringkasan-box .ubah { font-size: 14px; color: var(--maroon); background: none; border: none; cursor: pointer; font-weight: 700; text-decoration: underline; }
+
+/* ===================== STATUS AKSES RUANGAN (tema baru — halaman mahasiswa) ===================== */
+.status-container { max-width: 560px; margin: 0 auto; padding: 10px 4px 30px; }
+.kartu-mahasiswa { background: rgba(255,255,255,.92); border-radius: 16px; padding: 20px; border: 1.5px solid var(--maroon); margin-bottom: 16px; display: flex; align-items: center; gap: 16px; }
+.foto-ms { width: 60px; height: 60px; border-radius: 50%; background: var(--maroon); display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+.foto-ms svg { width: 30px; height: 30px; }
+.info-ms h3 { font-size: 18px; font-weight: 700; color: #3a1017; }
+.info-ms p { font-size: 15px; color: var(--abu); margin-top: 3px; }
+.nim-badge { display: inline-block; background: var(--pink-bg); color: var(--maroon); font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-top: 6px; }
+.waktu-ms { margin-left: auto; text-align: right; flex-shrink: 0; }
+.waktu-ms .jam { font-size: 22px; font-weight: 800; color: var(--maroon); }
+.waktu-ms .tgl { font-size: 13px; color: var(--abu-muda); margin-top: 2px; }
+
+.steps-card { background: rgba(255,255,255,.92); border-radius: 16px; padding: 20px; border: 1.5px solid var(--maroon); margin-bottom: 16px; }
+.steps-title { font-size: 15px; font-weight: 700; color: var(--maroon); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--pink-bg); }
+.step-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f6e9ec; }
+.step-item:last-child { border-bottom: none; }
+.step-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; transition: all .3s; }
+.step-dot.done { background: #dcfce7; color: #16a34a; }
+.step-dot.active { background: #fef3c7; color: #d97706; }
+.step-dot.wait { background: #f3e6e9; color: var(--abu-muda); }
+.step-dot.fail { background: #fee2e2; color: #dc2626; }
+.step-info { flex: 1; }
+.step-name { font-size: 15px; font-weight: 600; color: #3a1017; }
+.step-sub { font-size: 14px; color: var(--abu-muda); margin-top: 2px; }
+.step-stat { font-size: 14px; font-weight: 600; }
+.step-stat.done { color: #16a34a; }
+.step-stat.active { color: #d97706; }
+.step-stat.wait { color: var(--abu-muda); }
+.step-stat.fail { color: #dc2626; }
+
+.info-ruangan { background: rgba(255,255,255,.92); border-radius: 16px; padding: 20px; border: 1.5px solid var(--maroon); }
+.info-ruangan h4 { font-size: 15px; font-weight: 700; color: var(--maroon); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--pink-bg); }
+.info-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 15px; border-bottom: 1px solid var(--pink-bg); }
+.info-row:last-child { border-bottom: none; }
+.info-row span:first-child { color: var(--abu); }
+.info-row span:last-child { font-weight: 600; color: #3a1017; }
+
+.btn-cek-ulang {
+  width: 100%; padding: 12px; background: var(--pink-bg); color: var(--maroon);
+  border: 1.5px solid var(--maroon); border-radius: 12px;
+  font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 12px; transition: all .2s;
+  font-family: inherit;
+}
+.btn-cek-ulang:hover { background: #f6dde1; }
+
+/* ===== STATUS CARD (dipakai halaman status akses ruangan mahasiswa) ===== */
+.status-card {
+  background: rgba(255,255,255,.92); border-radius: 16px; padding: 32px 24px;
+  border: 2px solid var(--pink-border); text-align: center;
+  margin-bottom: 16px; transition: border-color .4s, background .4s;
+}
+.status-card.menunggu { border-color: #f59e0b; background: #fffbeb; }
+.status-card.diizinkan { border-color: var(--hijau); background: #f0fdf4; }
+.status-card.ditolak { border-color: var(--merah); background: #fef2f2; }
+.status-icon-wrap { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 36px; transition: all .4s; }
+.menunggu .status-icon-wrap { background: #fef3c7; }
+.diizinkan .status-icon-wrap { background: #dcfce7; }
+.ditolak .status-icon-wrap { background: #fee2e2; }
+.status-label { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.menunggu .status-label { color: #d97706; }
+.diizinkan .status-label { color: var(--hijau); }
+.ditolak .status-label { color: var(--merah); }
+.status-desc { font-size: 15px; color: var(--abu); line-height: 1.6; }
+
+.dots { display: inline-flex; gap: 6px; margin-top: 16px; align-items: center; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; animation: dotPulse 1.2s ease-in-out infinite; }
+.dot:nth-child(2) { animation-delay: .2s; }
+.dot:nth-child(3) { animation-delay: .4s; }
+@keyframes dotPulse { 0%,80%,100% { opacity:.3; transform:scale(.8);} 40% { opacity:1; transform:scale(1);} }
+.dots.hidden { display: none; }
+
+.pintu-banner { background: linear-gradient(135deg,#16a34a,#15803d); border-radius: 12px; padding: 16px 20px; text-align: center; color: #fff; margin-bottom: 16px; display: none; }
+.pintu-banner.show { display: block; }
+.pintu-banner h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.pintu-banner p { font-size: 15px; opacity: .85; }
+.gagal-banner { background: linear-gradient(135deg,#dc2626,#b91c1c); border-radius: 12px; padding: 16px 20px; text-align: center; color: #fff; margin-bottom: 16px; display: none; }
+.gagal-banner.show { display: block; }
+
+/* LED Indicator (khusus tema lama — dashboard ruangan laboran) */
+.led { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.led.hijau { background: var(--hijau); box-shadow: 0 0 8px var(--hijau); animation: blink 2s infinite; }
+.led.merah { background: var(--merah); box-shadow: 0 0 8px var(--merah); }
+.led.kuning { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; animation: blink 0.8s infinite; }
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+/* Toast (khusus tema lama) */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: #1e293b; color: white;
+  padding: 14px 20px; border-radius: 12px;
+  font-size: 15px; font-weight: 600;
+  display: flex; align-items: center; gap: 10px;
+  transform: translateY(80px); opacity: 0; transition: all 0.3s;
+  z-index: 999; max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { background: var(--hijau); }
+.toast.danger  { background: var(--merah); }
+.toast.warning { background: #f59e0b; }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  .role-cards { flex-direction: column; align-items: center; }
+  .cards-row { flex-direction: column; align-items: center; }
+}
+
+/* ===================== TAMPILAN HP (≤ 640px) ===================== */
+@media (max-width: 640px) {
+  /* header: tombol pindah halaman (Ruangan / Inventaris) tidak lagi berdesakan dengan judul */
+  .site-header { gap: 10px; }
+  .site-header .site-titles { min-width: 0; }
+  .site-header:has(.header-link) { flex-wrap: wrap; justify-content: center; }
+  .site-header:has(.header-link) .site-titles { flex: 1 1 60%; }
+  .header-link { padding: 4px 12px; font-size: 13px; }
+  .site-header:has(.header-link) .header-link { order: 5; }
+
+  .hero-wrap { padding: 28px 14px 96px; min-height: calc(100dvh - 70px); }
+  .section-label { font-size: 22px; }
+  .section-sub { font-size: 16px; margin-bottom: 22px; }
+  body.tema-lama .section-sub { font-size: 15px; margin-bottom: 20px; }
+
+  /* kartu pilihan (Peminjaman / Pengembalian / Inventaris / Ruangan) */
+  .cards-row { gap: 16px; }
+  .card-choice { width: 100%; max-width: 300px; padding: 26px 18px 22px; }
+  .card-choice .icon-wrap { width: 54px; height: 54px; margin-bottom: 12px; }
+  .role-card { width: 100%; max-width: 300px; padding: 26px 22px; }
+  .panel-card { padding: 30px 20px; border-radius: 22px; }
+
+  /* kartu identitas mahasiswa: nama di atas, tombol aksi satu baris di bawah */
+  .ringkasan-box { flex-wrap: wrap; padding: 14px; gap: 12px; }
+  .ringkasan-box .info { flex: 1 1 0; min-width: 0; }
+  .ringkasan-box .info .nama { overflow-wrap: anywhere; }
+  .ringkasan-aksi { flex: 1 1 100%; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 12px; }
+  .kartu-mahasiswa { flex-wrap: wrap; padding: 16px; }
+
+  /* dashboard laboran */
+  .dashboard-page { padding: 14px 12px 96px; }
+  .stats-row { gap: 10px; }
+  .stat-card { padding: 14px 8px; }
+  .stat-number { font-size: 26px; }
+  .filter-row { gap: 8px; }
+  .filter-row input, .filter-row select { flex: 1 1 100%; min-width: 0; }
+  .filter-row input.input-tgl { flex: 1 1 100%; }
+  .filter-row .btn-export, .filter-row .btn-hapus { flex: 1 1 calc(50% - 4px); padding: 10px 8px; }
+  .tabel-utama { font-size: 14px; }
+  .tabel-utama th, .tabel-utama td { padding: 10px 8px; }
+
+  /* mencegah iPhone memperbesar layar otomatis saat kolom isian disentuh (minimal 16px) */
+  input, select, textarea { font-size: 16px !important; }
+
+  /* tombol kembali & notifikasi: tidak tertutup bar browser / area aman iPhone */
+  .back-fab { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; }
+  .toast { left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: none; }
+  .modal-box { padding: 28px 20px; }
+}
+@media (max-width: 380px) {
+  .site-header .site-titles .st-sub1 { font-size: 11px; }
+  .stat-label { font-size: 13px; }
+}
+
+/* tombol aksi di kartu identitas (Ubah Data / History / Bukan Saya) */
+.ringkasan-aksi { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ringkasan-box .ringkasan-aksi button { white-space: nowrap; }
+
+
+/* ===================== LOADING (tanda bulat berputar saat mengirim) ===================== */
+.btn-loading { pointer-events: none; cursor: wait; opacity: .85; }
+.btn-loading::after {
+  content: ''; display: inline-block; width: 1em; height: 1em; margin-left: 10px;
+  border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: simisfal-spin .7s linear infinite; vertical-align: -2px;
+}
+@keyframes simisfal-spin { to { transform: rotate(360deg); } }
+
+
+/* ===================== TOMBOL LIHAT / SEMBUNYIKAN PASSWORD (dipakai login & pengaturan) ===================== */
+.pw-wrap { position: relative; margin-bottom: 18px; }   /* jarak bawah dipindah dari input ke pembungkus */
+.pw-wrap input {
+  width: 100%; box-sizing: border-box;
+  padding-right: 46px !important;                       /* beri ruang untuk ikon mata di kanan */
+  margin-bottom: 0 !important;                          /* supaya tengah pembungkus = tengah input */
+}
+.pw-toggle {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; padding: 0; margin: 0;
+  background: none !important; border: none !important; border-radius: 50%; cursor: pointer;
+  color: #6C001B; display: flex; align-items: center; justify-content: center;
+  -webkit-appearance: none; appearance: none; transition: background .15s;
+}
+.pw-toggle:hover { background: rgba(108, 0, 27, .08) !important; }
+.pw-toggle:focus-visible { outline: 2px solid #6C001B; outline-offset: 1px; }
+.pw-toggle svg { width: 22px; height: 22px; display: block; }
+.pw-toggle .ic-hide { display: none; }
+.pw-toggle.tampil .ic-show { display: none; }
+.pw-toggle.tampil .ic-hide { display: block; }
+
+/* Di halaman form (pengaturan) pembungkus tidak butuh jarak bawah ekstra */
+.form-group .pw-wrap { margin-bottom: 0; }
+
+/* =============================================================================
+   UTILITAS & GAYA BERSAMA DARI HTML
+   HTML tidak boleh berisi style="..." ; gaya kecil yang dipakai berulang ada di sini sebagai class.
+   Catatan: JS menampilkan elemen .sembunyi dengan element.style.display = 'block'/'flex' (inline menang
+   atas class), dan menyembunyikannya lagi dengan 'none'.
+   ============================================================================= */
+.sembunyi { display: none; }
+.header-lengket { position: sticky; top: 0; }
+.jarak-bawah-4 { margin-bottom: 4px; }
+.jarak-bawah-10 { margin-bottom: 10px; }
+.jarak-bawah-12 { margin-bottom: 12px; }
+.jarak-bawah-16 { margin-bottom: 16px; }
+.teks-tengah { text-align: center; }
+.flex-1, .filter-row .flex-1 { flex: 1; }
+.tanpa-border { border: none; }
+.kursor-klik { cursor: pointer; }
+.tebal { font-weight: 700; }
+.teks-merah { color: #dc2626; }
+.tanpa-margin { margin: 0; }
+.rata-tengah { justify-content: center; }
+.relatif { position: relative; }
+
+.baris-tombol { display: flex; gap: 12px; }
+.info-total { font-size: 15px; color: #6b5a5d; display: flex; align-items: center; }
+.info-total-angka { margin-left: 4px; color: #6C001B; }
+/* td di .tabel-utama punya padding sendiri (lebih spesifik), jadi sel kosong ikut diperkuat */
+.kosong-32, .tabel-utama td.kosong-32 { text-align: center; color: #a98d92; padding: 32px; }
+/* td di .tabel-utama punya padding sendiri (lebih spesifik), jadi sel kosong ikut diperkuat */
+.kosong-40, .tabel-utama td.kosong-40 { text-align: center; color: #a98d92; padding: 40px; }
+.notif-detail { font-size: 14px; color: #991b1b; margin-top: 2px; }
+.notif-judul { font-size: 15px; font-weight: 700; color: #dc2626; }
+
+/* ───────────── GARIS KOLOM (semua tabel) ───────────── */
+.tabel-utama td, .riwayat-tabel td { border-left: 1px solid #e3c3ca; border-right: 1px solid #e3c3ca; }
+.tabel-utama th, .riwayat-tabel th { border-left: 1px solid rgba(255,255,255,.35); border-right: 1px solid rgba(255,255,255,.35); }

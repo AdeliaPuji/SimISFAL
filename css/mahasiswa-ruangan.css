@@ -1,0 +1,13 @@
+/* =============================================================================
+   SimISFAL — css/mahasiswa-ruangan.css
+   Dipakai : mahasiswa/ruangan.html
+   Isi     : gaya KHUSUS halaman ini. Gaya yang dipakai banyak halaman ada di css/style.css.
+   ============================================================================= */
+
+/* ───────────── CLASS DARI HTML (dulu ditulis sebagai style="..." di dalam HTML) ───────────── */
+.teks-status-awal { color: #d97706; font-weight: 700; }
+
+/* Di style.css, .info-row span:last-child mengatur warna/ketebalan teks nilai. Dua aturan ini
+   sengaja disamakan spesifisitasnya (dan dimuat belakangan) supaya tetap menang seperti dulu. */
+.info-row span.tebal { font-weight: 700; }
+.info-row span.teks-status-awal { color: #d97706; font-weight: 700; }

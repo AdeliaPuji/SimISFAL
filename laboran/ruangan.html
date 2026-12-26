@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimISFAL — Dashboard Ruangan</title>
+  <link rel="stylesheet" href="../css/style.css?v=20261225c">
+  <link rel="stylesheet" href="../css/laboran-ruangan.css?v=20261225c">
+</head>
+<body class="tema-lama">
+
+  <header class="site-header header-lengket">
+    <img src="../assets/logo-polibatam.png" alt="Polibatam" class="logo-img">
+    <div class="site-titles">
+      <h1>SimISFAL</h1>
+      <p class="st-sub1">Sistem Manajement Industrial Smart Factory & Automation Laboratory</p>
+      <p class="st-sub2">Politeknik Negeri Batam - Teknik Mekatronika</p>
+    </div>
+    <img src="../assets/logo-mekatronika.png" alt="Mekatronika" class="logo-img">
+    <a href="inventaris.html" class="header-link">Inventaris</a>
+  </header>
+
+  <div class="dashboard-page">
+
+    <p class="section-label">Laboran - Ruangan</p>
+    <p class="section-sub">Monitor & kontrol akses pintu laboratorium Mekatronika</p>
+
+    <!-- PILIH RUANGAN AKTIF -->
+    <div class="pintu-bar ruangan-select-bar">
+      <div class="baris-judul-ruangan">
+        <h4 class="tanpa-margin">RUANGAN AKTIF</h4>
+        <select id="pilihRuangan" data-ubah="gantiRuanganAktif">
+          <option value="">Memuat ruangan...</option>
+        </select>
+      </div>
+      <span class="badge-permintaan-baru" id="badgeMenungguRuangan">● Ada permintaan menunggu</span>
+    </div>
+
+    <!-- STATUS PINTU BAR -->
+    <div class="pintu-bar">
+      <h4>STATUS PINTU REAL-TIME</h4>
+      <div class="led-wrap"><div class="led merah" id="ledPintu"></div><span id="txtPintu">Terkunci</span></div>
+      <div class="led-wrap"><div class="led merah" id="ledSensor"></div><span id="txtSensor">Sensor: Tertutup</span></div>
+      <div class="led-wrap"><div class="led hijau" id="ledSistem"></div><span>Sistem: Online</span></div>
+    </div>
+
+    <div class="main-grid">
+
+      <!-- KIRI -->
+      <div>
+
+        <!-- NOTIFIKASI PERMINTAAN AKTIF -->
+        <div class="notif-card" id="notifCard">
+          <div class="notif-header">
+            <h3 class="judul-ikon">
+              <span class="icon-24 ikon-18">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a5 5 0 00-5 5v3.2c0 .5-.2 1-.5 1.4L5 15h14l-1.5-2.4c-.3-.4-.5-.9-.5-1.4V8a5 5 0 00-5-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 18a2 2 0 004 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              Permintaan Akses Masuk
+            </h3>
+          </div>
+          <div class="isi-notif" id="notifBody">
+            <!-- Diisi oleh JS -->
+            <div class="kosong-32">
+              <div class="ikon-kosong">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a5 5 0 00-5 5v3.2c0 .5-.2 1-.5 1.4L5 15h14l-1.5-2.4c-.3-.4-.5-.9-.5-1.4V8c0-.7-.1-1.4-.3-2M10 18a2 2 0 004 0M3 3l18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p class="kosong-judul">Tidak ada permintaan saat ini</p>
+              <p class="kosong-detail">Sistem akan otomatis menampilkan notifikasi jika ada mahasiswa yang scan RFID.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOG AKSES RUANGAN -->
+            <div class="alat-log">
+              <input class="input-log-cari" type="text" id="cariLog" placeholder="Cari nama / NIM..." data-ketik="renderLogTerfilter">
+              <input class="input-log-tanggal" type="date" id="tglLogPilih" title="Pilih tanggal log" data-ubah="gantiTanggalLog">
+              <button class="btn-log-garis" data-klik="keHariIniLog">Hari Ini</button>
+              <button class="btn-log-garis" data-klik="semuaTanggalLog">Semua Tanggal</button>
+              <button class="btn-log-solid" data-klik="cetakLogRuangan">Cetak PDF</button>
+              <button class="btn-log-solid-tebal"title="Simpan log tanggal yang ditampilkan" data-klik="exportCSVRuangan"> Export CSV</button>
+              <button class="btn-log-hapus" data-klik="hapusSemuaLog">Hapus Semua</button>
+
+          <div class="tabel-wrapper">
+            <table class="tabel-utama tabel-lebar-800">
+              <thead>
+                <tr><th>Nama</th><th>NIM</th><th>Waktu Scan Masuk</th><th>Waktu Scan Keluar</th><th>Status</th><th>Pintu</th><th>Direspons</th><th>Laboran Verifikator</th></tr>
+              </thead>
+              <tbody id="logBody">
+                <tr><td class="kosong-32" colspan="8">Tidak ada log pada tanggal ini </td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- KANAN: SIDEBAR -->
+      <div>
+
+        <!-- INFO RUANGAN -->
+        <div class="sidebar-card">
+          <div class="sidebar-hdr">RUANGAN</div>
+          <div class="info-row2"><span>Nama</span><span class="tebal" id="infoNamaRuangan">-</span></div>
+          <div class="info-row2"><span>Lantai</span><span class="tebal" id="infoLantaiRuangan">-</span></div>
+        </div>
+
+        <!-- KELOLA RUANGAN: CARI & TAMBAH -->
+        <div class="sidebar-card">
+          <div class="sidebar-hdr sidebar-hdr-flex">
+            <span>KELOLA RUANGAN</span>
+<button class="btn-toggle-ruangan" id="btnToggleFormRuangan" data-klik="toggleFormRuangan">+ Tambah</button>          </div>
+          <div class="isi-sidebar">
+
+            <!-- FORM TAMBAH/EDIT RUANGAN (tersembunyi default) -->
+            <div id="formRuanganBox" class="form-ruangan form-ruangan-kotak">
+              <input type="hidden" id="ruanganEditId" value="">
+              <label>Nama Ruangan <span class="teks-merah">*</span></label>
+              <input type="text" id="inputNamaRuangan" placeholder="Contoh: Lab Elektronika">
+              <label>Lantai</label>
+              <input type="text" id="inputLantaiRuangan" placeholder="Contoh: 2">
+              <label>Kapasitas</label>
+              <input type="number" id="inputKapasitasRuangan" min="0" placeholder="Jumlah orang">
+              <label>IP ESP32 (Pengontrol Pintu)</label>
+              <input type="text" id="inputEspRuangan" placeholder="http://192.168.x.x">
+              <div class="baris-tombol-form">
+                <button class="btn-simpan-ruangan" data-klik="simpanRuangan">Simpan</button>
+                <button class="btn-batal-ruangan" data-klik="toggleFormRuangan" data-arg="false">Batal</button>
+              </div>
+            </div>
+
+            <!-- CARI RUANGAN -->
+            <input type="text" id="cariRuangan" class="search-ruangan" placeholder="Cari ruangan..." data-ketik="renderDaftarRuangan">
+
+            <!-- DAFTAR RUANGAN -->
+            <div id="listRuangan">
+              <p class="daftar-ruangan-kosong">Memuat ruangan...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTROL MANUAL -->
+        <div class="sidebar-card">
+          <div class="sidebar-hdr">KONTROL MANUAL ESP32</div>
+          <div class="isi-sidebar">
+            <p class="info-esp32">
+              Endpoint ESP32: <code class="kode-esp32" id="esp32Url">http://ESP32_IP/</code>
+            </p>
+            <button class="ctrl-btn ctrl-btn-buka" data-klik="kontrolPintu" data-arg="buka">Buka Pintu Manual</button>
+            <button class="ctrl-btn ctrl-btn-netral" data-klik="kontrolPintu" data-arg="kunci">Kunci Pintu Manual</button>
+            <button class="ctrl-btn ctrl-btn-netral" data-klik="testSensor">Test Sensor Pintu</button>
+          </div>
+        </div>
+
+        <!-- ALERT GAGAL -->
+        <div class="sidebar-card sembunyi" id="alertGagalCard">
+          <div class="sidebar-hdr hdr-bahaya">Alert Gagal Buka</div>
+          <div class="isi-sidebar" id="alertGagalBody">
+            <p class="alert-gagal-teks" id="alertGagalTeks">-</p>
+            <p class="alert-gagal-detail">Sensor magnetik tidak mendeteksi pintu terbuka setelah kunci dibuka.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <a href="menu.html" class="back-fab" title="Kembali ke Menu">←</a>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span id="toastIcon">✓</span>
+    <span id="toastMsg">Pesan</span>
+  </div>
+
+  <script src="../js/common.js?v=20261219a"></script>
+  <script src="../js/laboran-ruangan.js?v=20261224a"></script>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimISFAL — Dashboard Inventaris</title>
+  <link rel="stylesheet" href="../css/style.css?v=20261225d">
+  <link rel="stylesheet" href="../css/laboran-inventaris.css?v=20261224d">
+</head>
+<body class="tema-lama pg-laboran-inventaris">
+
+  <header class="site-header header-lengket">
+    <img src="../assets/logo-polibatam.png" alt="Polibatam" class="logo-img">
+    <div class="site-titles">
+      <h1>SimISFAL</h1>
+      <p class="st-sub1">Sistem Manajement Industrial Smart Factory & Automation Laboratory</p>
+      <p class="st-sub2">Politeknik Negeri Batam - Teknik Mekatronika</p>
+    </div>
+    <img src="../assets/logo-mekatronika.png" alt="Mekatronika" class="logo-img">
+    <a href="ruangan.html" class="header-link">Ruangan</a>
+  </header>
+
+  <div class="dashboard-page">
+
+    <p class="section-label">Laboran - Inventaris</p>
+    <p class="section-sub">Kelola data alat, peminjaman & pengembalian</p>
+
+    <!-- STATISTIK -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <p class="stat-label">Total Peminjaman</p>
+        <p class="stat-number" id="stat-total">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Sedang Dipinjam</p>
+        <p class="stat-number" id="stat-dipinjam">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Sudah Kembali</p>
+        <p class="stat-number" id="stat-kembali">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Kondisi Rusak</p>
+        <p class="stat-number" id="stat-rusak">0</p>
+      </div>
+    </div>
+
+    <!-- TAB BAR -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-klik="gantiTab" data-arg="peminjaman">Data Peminjaman</button>
+      <button class="tab-btn" data-klik="gantiTab" data-arg="komponen">Kelola Komponen</button>
+      <button class="tab-btn" data-klik="gantiTab" data-arg="ble">BLE Tag</button>
+    </div>
+
+    <!-- TAB: DATA PEMINJAMAN -->
+    <div id="tab-peminjaman">
+      <div class="filter-row">
+        <input type="text" id="searchInput" placeholder="Cari nama, NIM, semester..." data-ketik="filterTabel">
+        <select id="filterSemester" title="Filter semester" data-ubah="filterTabel">
+          <option value="">Semua Semester</option>
+          <option value="1">Semester 1</option><option value="2">Semester 2</option>
+          <option value="3">Semester 3</option><option value="4">Semester 4</option>
+          <option value="5">Semester 5</option><option value="6">Semester 6</option>
+          <option value="7">Semester 7</option><option value="8">Semester 8</option>
+        </select>
+        <select id="filterStatus" data-ubah="filterTabel">
+          <option value="">Semua Status</option>
+          <option value="Dipinjam">Dipinjam</option>
+          <option value="Dikembalikan">Dikembalikan</option>
+        </select>
+        <input type="date" id="filterTanggal" class="input-tgl" title="Pilih tanggal log" data-ubah="gantiTanggal">
+        <button class="btn-export btn-export-garis" data-klik="keHariIni">Hari Ini</button>
+        <button class="btn-export btn-export-garis" data-klik="semuaTanggal">Semua Tanggal</button>
+        <button class="btn-export" data-klik="cetakLaporan">Cetak PDF</button>
+        <button class="btn-export" data-klik="exportCSV">Export CSV</button>
+        <button class="btn-hapus" data-klik="hapusSemua">Hapus Semua</button>
+      </div>
+      <p class="info-tgl sembunyi" id="infoTanggal"></p>
+      <div class="tabel-wrapper">
+        <table class="tabel-utama" id="tabelLaboran">
+          <thead>
+            <tr id="tabelHeadRow">
+              <th>No</th><th>Nama</th><th>NIM</th><th>Email</th><th>Kelas</th><th>Smt</th>
+              <th>Hari / Tanggal</th><th>Komponen</th><th>Jumlah</th><th>Kondisi Pinjam</th><th>Workshop</th><th>Tujuan</th><th>Pembimbing</th><th>Jaminan</th><th>Laboran Pinjam</th>
+              <th>Status</th><th>Kondisi Kembali</th><th>Laboran Kembali</th><th>Foto Pinjam</th><th>Foto Kembali</th><th>Waktu Kembali</th>
+            </tr>
+          </thead>
+          <tbody id="tabelBody">
+            <tr><td class="kosong-40" colspan="21">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: KELOLA KOMPONEN -->
+    <div class="sembunyi" id="tab-komponen">
+      <div class="kelola-form">
+        <p class="section-title" id="form-title">Tambah Komponen Baru</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Komponen <span class="wajib">*</span></label>
+            <input type="text" id="inputNama" placeholder="Nama alat / komponen">
+          </div>
+          <div class="form-group">
+            <label>Jumlah Unit <span class="wajib">*</span></label>
+            <input type="number" id="inputJumlah" min="1" placeholder="Jumlah">
+          </div>
+        </div>
+        <div class="form-group full jarak-bawah-16">
+          <label>Link BLE / Google Find My Device</label>
+          <input type="url" id="inputBLE" placeholder="https://www.google.com/android/find (opsional)">
+        </div>
+        <div class="form-group full jarak-bawah-16">
+          <label>Keterangan</label>
+          <input type="text" id="inputKeterangan" placeholder="Keterangan tambahan (opsional)">
+        </div>
+        <div class="baris-tombol">
+          <button class="btn-tambah" data-klik="simpanKomponen">Simpan</button>
+          <button class="btn-hapus sembunyi" id="btn-batal" data-klik="batalEdit">Batal Edit</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <input type="text" id="cariKomponen" placeholder="Cari komponen..." data-ketik="tampilkanKomponen">
+        <span class="info-total">
+          Total: <strong class="info-total-angka" id="jumlah-komponen">0</strong> item
+        </span>
+      </div>
+
+      <div class="tabel-wrapper">
+        <table class="tabel-utama" id="tabelKomponen">
+          <thead>
+            <tr><th>No</th><th>Nama</th><th>Jumlah</th><th>Ketersediaan</th><th>BLE Link</th><th>Keterangan</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="bodyKomponen">
+            <tr><td class="kosong-40" colspan="7">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: BLE TAG -->
+    <div class="sembunyi" id="tab-ble">
+      <div class="ble-card">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="3.5" fill="currentColor"/><path d="M17 24a7 7 0 0114 0M11.5 24a12.5 12.5 0 0125 0M6 24a18 18 0 0136 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h3>Mili MiTag — BLE Tracker</h3>
+          <p>Lacak lokasi peralatan bernilai tinggi melalui Google Find My Device.<br>
+          Status Di Lab / Di Luar Lab diperbarui otomatis oleh ESP32 scanner di lab. Klik link untuk melihat lokasi via Google.</p>
+        </div>
+        <a href="https://www.google.com/android/find" target="_blank">Buka Google Find Hub →</a>
+      </div>
+
+      <div class="kartu-ble">
+        <div class="ble-judul ble-judul-bar">
+          <span>Daftar Komponen dengan BLE Tag</span><small id="infoBLE"></small>
+        </div>
+        <div class="tabel-wrapper tanpa-border">
+          <table class="tabel-utama" id="tabelBLE">
+            <thead>
+              <tr><th>No</th><th>Nama Komponen</th><th>Jumlah</th><th>Status</th><th>Update Terakhir</th><th>Lacak Lokasi</th></tr>
+            </thead>
+            <tbody id="bodyBLE">
+              <tr><td class="kosong-40" colspan="6">Memuat data BLE...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="menu.html" class="back-fab" title="Kembali ke Menu">←</a>
+
+  <!-- MODAL FOTO -->
+  <div class="modal-foto" id="modalFoto" data-klik="sembunyikan">
+    <div class="teks-tengah">
+      <img class="foto-layar-penuh" id="fotoFullscreen">
+      <p class="keterangan-foto">Klik di mana saja untuk menutup</p>
+    </div>
+  </div>
+
+  <script src="../js/common.js?v=20261219a"></script>
+  <script src="../js/laboran-inventaris.js?v=20261224d"></script>
+
+</body>
+</html>

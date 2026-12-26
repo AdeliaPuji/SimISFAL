@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimISFAL - Pengaturan</title>
+  <link rel="stylesheet" href="../css/style.css?v=20261225b">
+  <link rel="stylesheet" href="../css/laboran-pengaturan.css?v=20261225b">
+</head>
+<body class="tema-lama">
+
+  <header class="site-header header-lengket">
+    <img src="../assets/logo-polibatam.png" alt="Polibatam" class="logo-img">
+    <div class="site-titles">
+      <h1>SimISFAL</h1>
+      <p class="st-sub1">Sistem Manajement Industrial Smart Factory & Automation Laboratory</p>
+      <p class="st-sub2">Politeknik Negeri Batam - Teknik Mekatronika</p>
+    </div>
+    <img src="../assets/logo-mekatronika.png" alt="Mekatronika" class="logo-img">
+    <a href="inventaris.html" class="header-link">Inventaris</a>
+    <a href="ruangan.html" class="header-link">Ruangan</a>
+  </header>
+
+  <div class="dashboard-page halaman-sempit">
+
+    <p class="section-label">Laboran - Pengaturan</p>
+    <p class="section-sub">Kelola mahasiswa RFID terdaftar & ganti password</p>
+
+    <!-- GANTI PASSWORD -->
+    <div class="setting-section">
+      <p class="section-title">Ganti Password Laboran</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Password Lama <span class="wajib">*</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="pwLama" placeholder="Password saat ini">
+            <button type="button" class="pw-toggle" title="Lihat / sembunyikan password" aria-label="Lihat atau sembunyikan password" data-klik="togglePw" data-arg="pwLama">
+            <svg class="ic-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="ic-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0112 19c-7 0-11-7-11-7a19.8 19.8 0 015.06-5.94M9.9 4.24A10.9 10.9 0 0112 4c7 0 11 7 11 7a19.7 19.7 0 01-3.17 4.19M14.12 14.12a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password Baru <span class="wajib">*</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="pwBaru" placeholder="Minimal 6 karakter">
+            <button type="button" class="pw-toggle" title="Lihat / sembunyikan password" aria-label="Lihat atau sembunyikan password" data-klik="togglePw" data-arg="pwBaru">
+            <svg class="ic-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="ic-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0112 19c-7 0-11-7-11-7a19.8 19.8 0 015.06-5.94M9.9 4.24A10.9 10.9 0 0112 4c7 0 11 7 11 7a19.7 19.7 0 01-3.17 4.19M14.12 14.12a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+          </div>
+        </div>
+      </div>
+      <div class="form-group full jarak-bawah-16">
+        <label>Konfirmasi Password Baru <span class="wajib">*</span></label>
+        <div class="pw-wrap">
+          <input type="password" id="pwKonfirm" placeholder="Ketik ulang password baru">
+          <button type="button" class="pw-toggle" title="Lihat / sembunyikan password" aria-label="Lihat atau sembunyikan password" data-klik="togglePw" data-arg="pwKonfirm">
+            <svg class="ic-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="ic-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0112 19c-7 0-11-7-11-7a19.8 19.8 0 015.06-5.94M9.9 4.24A10.9 10.9 0 0112 4c7 0 11 7 11 7a19.7 19.7 0 01-3.17 4.19M14.12 14.12a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="errPw" class="pesan-error sembunyi jarak-bawah-12"></div>
+      <div class="pesan-ok" id="okPw">
+        Password berhasil diubah!
+      </div>
+      <button class="btn-submit btn-ganti-password" data-klik="gantiPassword">Simpan Password Baru</button>
+    </div>
+
+    <!-- KELOLA MAHASISWA RFID -->
+    <div class="setting-section">
+      <div class="baris-judul-tabel">
+        <p class="section-title judul-tanpa-garis">Data Mahasiswa Terdaftar RFID</p>
+        <div class="baris-tombol-10">
+          <button id="btnSinkronFoto" class="btn-tambah" data-klik="sinkronFotoHikvision">⟳ Sinkron Foto dari Hikvision</button>
+          <button class="btn-tambah" id="btnTambahMs" data-klik="tampilFormTambah">+ Tambah Mahasiswa</button>
+        </div>
+      </div>
+
+      <!-- Form tambah/edit mahasiswa -->
+      <div class="form-ms-panel" id="formMs">
+        <p class="form-ms-judul" id="formMsJudul">Tambah Mahasiswa</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>NIM <span class="wajib">*</span></label>
+            <input type="text" id="msNIM" placeholder="Nomor Induk Mahasiswa">
+          </div>
+          <div class="form-group">
+            <label>Nama Lengkap <span class="wajib">*</span></label>
+            <input type="text" id="msNama" placeholder="Nama mahasiswa">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Kelas</label>
+            <input type="text" id="msKelas" placeholder="Contoh: ME-3A">
+          </div>
+          <div class="form-group">
+            <label>Semester</label>
+            <select id="msSemester">
+              <option value="">-- Pilih --</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="msEmail" placeholder="email@student.polibatam.ac.id">
+          </div>
+          <div class="form-group">
+            <label>UID RFID (KTM)</label>
+            <input type="text" id="msUID" placeholder="Contoh: AA:BB:CC:DD">
+          </div>
+        </div>
+        <div id="errMs" class="pesan-error sembunyi jarak-bawah-12"></div>
+        <div class="baris-tombol">
+          <button class="btn-tambah" data-klik="simpanMahasiswa">Simpan</button>
+          <button class="btn-hapus" data-klik="tutupFormMs">Batal</button>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-row jarak-bawah-16">
+        <input class="flex-1" type="text" id="cariMs" placeholder="Cari nama atau NIM..." data-ketik="muatMahasiswa">
+        <span class="info-total">
+          Total: <strong class="info-total-angka" id="totalMs">0</strong>
+        </span>
+      </div>
+
+      <!-- Tabel mahasiswa -->
+      <div class="tabel-wrapper">
+        <table class="tabel-utama tabel-lebar-700">
+          <thead>
+            <tr><th>No</th><th>NIM</th><th>Nama</th><th>Email</th><th>Kelas</th><th>Smt</th><th>UID RFID</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="bodyMs">
+            <tr><td class="kosong-32" colspan="9">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INFO SISTEM -->
+    <div class="setting-section">
+      <p class="section-title">Informasi Sistem</p>
+      <div class="grid-2-kolom">
+        <div class="kartu-info">
+          <p class="label-info">Update</p>
+          <p class="nilai-info">10 November 2026</p>
+        </div>
+        <div class="kartu-info">
+          <p class="label-info">Laboratorium</p>
+          <p class="nilai-info">Lab Mekatronika 506</p>
+        </div>
+        <div class="kartu-info">
+          <p class="label-info">Institusi</p>
+          <p class="nilai-info">Politeknik Negeri Batam</p>
+        </div>
+        <div class="kartu-info">
+          <p class="label-info">ESP32 Endpoint</p>
+          <p class="nilai-info-kode">http://192.168.33.177/</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="menu.html" class="back-fab" title="Kembali ke Menu">←</a>
+
+  <div class="toast" id="toast">
+    <span id="toastIcon">✓</span>
+    <span id="toastMsg">Pesan</span>
+  </div>
+
+  <script src="../js/common.js?v=20261219a"></script>
+  <script src="../js/laboran-pengaturan.js?v=20261224f"></script>
+
+</body>
+</html>

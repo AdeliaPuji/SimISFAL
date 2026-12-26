@@ -1,0 +1,39 @@
+/* =============================================================================
+   SimISFAL — css/laboran-login.css
+   Dipakai : laboran/login.html
+   Isi     : animasi denyut untuk peringatan "ada permintaan akses".
+   Catatan : gaya yang dipakai banyak halaman ada di css/style.css; file ini hanya gaya
+             yang KHUSUS untuk halaman tersebut.
+   ============================================================================= */
+
+@keyframes pulseNotif {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,.35); }
+  50% { box-shadow: 0 0 0 8px rgba(220,38,38,0); }
+}
+
+/* ───────────── CLASS DARI HTML (dulu ditulis sebagai style="..." di dalam HTML) ───────────── */
+.notif-akses-login {
+  display: none;
+  max-width: 420px;
+  margin: 0 auto 18px;
+  background: #fef2f2;
+  border: 2px solid #dc2626;
+  border-radius: 14px;
+  padding: 14px 18px;
+  align-items: center;
+  gap: 12px;
+  animation: pulseNotif 1s ease-in-out 3;
+}
+.notif-ikon-login {
+  font-size: 22px;
+  font-weight: 900;
+  color: #dc2626;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #dc2626;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

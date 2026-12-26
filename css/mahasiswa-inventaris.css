@@ -1,0 +1,143 @@
+/* =============================================================================
+   SimISFAL — css/mahasiswa-inventaris.css
+   Dipakai : mahasiswa/inventaris.html
+   Isi     : riwayat peminjaman, pemilih komponen, pengembalian, kondisi komponen, jaminan, tombol kamera.
+   Catatan : gaya yang dipakai banyak halaman ada di css/style.css; file ini hanya gaya
+             yang KHUSUS untuk halaman tersebut.
+   ============================================================================= */
+
+/* ───────────── RIWAYAT PEMINJAMAN (modal) ───────────── */
+/* Tombol History di kartu identitas */
+.ringkasan-box .btn-history { font-size: 14px; font-weight: 700; color: #fff; background: var(--maroon); border: none; border-radius: 6px; padding: 5px 12px; cursor: pointer; font-family: inherit; }
+.ringkasan-box .btn-history:hover { background: var(--maroon-dark); }
+/* Modal riwayat */
+.riwayat-modal { position: fixed; inset: 0; background: rgba(60,10,17,.55); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+.riwayat-box { background: #fff; border-radius: 16px; border: 2px solid var(--maroon); width: 100%; max-width: 860px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
+.riwayat-head { background: var(--maroon); color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.riwayat-head h3 { font-size: 17px; margin: 0; }
+.riwayat-head small { display: block; font-size: 14px; opacity: .85; font-weight: 400; margin-top: 2px; }
+.riwayat-tutup { background: rgba(255,255,255,.2); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+.riwayat-isi { overflow: auto; background: #fff; }
+.riwayat-tabel { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 860px; background: #fff; }
+.riwayat-tabel th { background: var(--maroon); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; position: sticky; top: 0; }
+.riwayat-tabel td { background: #fff; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: #3a1017; }
+.riwayat-tabel tbody tr:hover td { background: var(--pink-bg); }
+.riwayat-kosong { padding: 40px; text-align: center; color: #a98d92; background: #fff; }
+.st-dipinjam { color: #d97706; font-weight: 700; }
+.st-kembali { color: #16a34a; font-weight: 700; }
+.st-rusak { color: #dc2626; font-weight: 700; }
+/* ───────────── PEMILIH KOMPONEN (cari + banyak pilihan) ───────────── */
+/* Pemilih komponen (cari + banyak pilihan) */
+.komp-picker { position: relative; }
+.komp-picker input { width: 100%; }   /* kotak cari selebar kolom lain (tadinya hanya ±200px) */
+.komp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.komp-chips:empty { display: none; }
+.komp-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--maroon); color: #fff; border-radius: 999px;
+  padding: 5px 6px 5px 12px; font-size: 15px; font-weight: 600;
+}
+.komp-chip button {
+  background: rgba(255,255,255,.25); border: none; color: #fff; cursor: pointer;
+  width: 20px; height: 20px; border-radius: 50%; font-size: 15px; line-height: 1; padding: 0;
+}
+.komp-list {
+  display: none; position: absolute; left: 0; right: 0; top: 100%;
+  z-index: 200;   /* HARUS di atas tombol panah kembali (.back-fab z-index 150), kalau tidak item di kiri tidak bisa disentuh di HP */
+  margin: 4px 0 0; padding: 4px; list-style: none; background: #fff;
+  border: 1.5px solid var(--maroon); border-radius: 12px;
+  max-height: 220px; overflow-y: auto; box-shadow: 0 8px 20px rgba(108,0,27,.15);
+}
+.komp-list li { padding: 10px 12px; border-radius: 8px; font-size: 15px; color: #3a1017; cursor: pointer; }
+.komp-list li:hover { background: var(--pink-bg); }
+.komp-list li small { color: var(--abu-muda); margin-left: 6px; }
+.komp-list li.kosong { color: var(--abu-muda); cursor: default; }
+.komp-list li.kosong:hover { background: transparent; }
+.komp-hint { font-size: 14px; color: var(--abu-muda); margin-top: 2px; }
+
+/* ───────────── PENGEMBALIAN & KONDISI KOMPONEN ───────────── */
+/* Pengembalian: daftar komponen (checkbox) + kondisi per komponen */
+.kembali-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.kembali-item {
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer;
+  border: 1.5px solid #e3c3ca; border-radius: 12px; background: #fff; font-size: 15px; color: #3a1017;
+}
+.kembali-item:hover { background: var(--pink-bg); }
+.kembali-item.dipilih { border-color: var(--maroon); background: var(--pink-bg); font-weight: 600; }
+.kembali-item input { width: 18px; height: 18px; accent-color: #6C001B; flex-shrink: 0; margin: 0; }
+.btn-mini {
+  padding: 7px 14px; background: #fff; color: var(--maroon); border: 1.5px solid var(--maroon);
+  border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; margin-bottom: 6px;
+}
+.btn-mini:hover { background: var(--pink-bg); }
+.kondisi-blok { border: 1.5px solid #e3c3ca; border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #fff; }
+.kondisi-blok h4 { font-size: 17px; color: var(--maroon); margin: 0 0 10px; }
+.kondisi-blok textarea {
+  margin-top: 10px; width: 100%; min-height: 60px; padding: 8px 12px; resize: vertical;
+  font-family: inherit; font-size: 15px; line-height: 1.4; color: #3a1017;   /* font sama dengan halaman (bukan monospace bawaan browser) */
+  border: 1.5px solid var(--pink-border); border-radius: 10px; background: var(--pink-bg);
+}
+.kondisi-blok textarea:focus { outline: none; border-color: var(--maroon); background: #fff; }
+#kondisiPinjamWrap .komp-hint { font-size: 15px; }
+
+/* ───────────── JAMINAN (KTP / KTM / SIM) & INFO FOTO ───────────── */
+/* Pilihan jaminan */
+.jaminan-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 6px; }
+.jaminan-card {
+  display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  padding: 14px 10px; border: 1.5px solid #e3c3ca; border-radius: 12px; background: #fff;
+  font-size: 15px; font-weight: 600; color: #3a1017; cursor: pointer;
+}
+.jaminan-card:hover { background: var(--pink-bg); }
+.jaminan-card input { accent-color: #6C001B; width: 17px; height: 17px; margin: 0; flex-shrink: 0; }
+.jaminan-card.dipilih { border-color: var(--maroon); background: var(--pink-bg); color: var(--maroon); }
+.info-foto { font-size: 14px; color: #16a34a; margin-top: 8px; font-weight: 600; }
+.info-foto.proses { color: #d97706; }
+
+/* ───────────── TOMBOL KAMERA ───────────── */
+/* Tombol ambil foto langsung dari kamera */
+.btn-kamera {
+  width: 100%; margin-top: 10px; padding: 12px; background: #fff; color: var(--maroon);
+  border: 2px solid var(--maroon); border-radius: 12px; font-size: 15px; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
+.btn-kamera:hover { background: var(--pink-bg); }
+
+/* ───────────── CLASS DARI HTML (dulu ditulis sebagai style="..." di dalam HTML) ───────────── */
+.status-cek-nim { font-size: 14px; margin-top: 6px; color: #6b5a5d; }
+.ringkasan-sempit { max-width: 560px; }
+.btn-ganti-akun, .ringkasan-box .ubah.btn-ganti-akun {
+  margin-left: 6px;
+  background: #fdecec;
+  color: #dc2626;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.bagian-pink { background: var(--pink-bg); }
+.input-terkunci, .form-group input.input-terkunci { background: #f0dde1; color: #5a2d36; }
+.ikon-besar { font-size: 32px; }
+.preview-foto-wrap { display: none; margin-top: 12px; text-align: center; }
+.preview-foto { max-width: 200px; max-height: 200px; border-radius: 10px; border: 2px solid #6C001B; }
+.btn-submit-modal { margin-top: 20px; font-size: 15px; padding: 12px; }
+
+/* ───────────── PENGATUR JUMLAH UNIT  [ − ] [ 3 ] [ + ] ───────────── */
+.stepper { display: inline-flex; align-items: center; gap: 4px; }
+.stepper button {
+  width: 24px; height: 24px; border-radius: 50%; padding: 0; line-height: 1; font-size: 16px; font-weight: 700;
+  border: 1.5px solid var(--maroon); background: #fff; color: var(--maroon); cursor: pointer; font-family: inherit;
+}
+.stepper button:disabled { opacity: .35; cursor: default; }
+/* class ganda supaya menang atas ".form-group input" dan ".komp-picker input" (lebar 100%) */
+.stepper input.stepper-nilai {
+  width: 44px; height: 28px; padding: 0 2px; text-align: center; font-size: 15px; font-weight: 700;
+  border: 1.5px solid var(--pink-border); border-radius: 8px; background: #fff; color: #3a1017;
+  -moz-appearance: textfield; appearance: textfield;
+}
+.stepper input.stepper-nilai::-webkit-outer-spin-button,
+.stepper input.stepper-nilai::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+/* di dalam chip (latar maroon) */
+.komp-chip .stepper button { background: rgba(255,255,255,.25); border-color: transparent; color: #fff; width: 22px; height: 22px; font-size: 15px; }
+.komp-chip .stepper input.stepper-nilai { height: 24px; width: 38px; border-color: transparent; }
+/* baris "Jumlah dikembalikan" di blok kondisi saat pengembalian */
+.baris-jumlah-kembali { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 2px 0 6px; font-size: 15px; color: #3a1017; font-weight: 600; }
